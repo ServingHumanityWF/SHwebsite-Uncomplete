@@ -1,37 +1,35 @@
-<!doctype html>
+<!Doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Serving Humanity Welfare Foundation (REGD.)</title>
+    <meta name="theme-color" content="#06477f" />
     <meta
       name="description"
       content="Serving Humanity Welfare Foundation works to support communities through welfare, education, healthcare, and humanitarian initiatives."
     />
-    <meta name="theme-color" content="#003c69" />
+    <title>Serving Humanity Welfare Foundation (REGD.)</title>
+    <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@700;800&display=swap"
       rel="stylesheet"
     />
-
-    <link
-      href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap"
-      rel="stylesheet"
-    />
-
+    <!-- Font Awesome -->
     <link
       rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
     />
-
+    <!-- Page CSS -->
     <link rel="stylesheet" href="style.css" />
-
+    <!-- Favicon -->
     <link rel="icon" href="Images/Logos/shLogo.png" type="image/png" />
   </head>
-
   <body>
+    <!-- =====================================================
+       LOADER
+  ====================================================== -->
     <div id="page-loader">
       <div class="loader-wrapper">
         <img
@@ -50,29 +48,373 @@
         </div>
       </div>
     </div>
-
+    <!-- =====================================================
+       HEADER
+  ====================================================== -->
     <header id="header-container">
       <div class="header-content">
+        <!-- Logo -->
         <div class="welfareLogo">
-          <a href="index.html" class="logo-link">
+          <a href="../../index.html" class="logo-link">
             <img
-              src="Images/Logos/welfareLogo.png"
+              src="../../Images/Logos/welfareLogo.png"
               alt="Serving Humanity Welfare Foundation"
               class="foundationLogo"
             />
           </a>
         </div>
+
+        <!-- ZAKAT CALCULATOR + DONATE NOW + BE A SPONSOR -->
         <div class="contact-info">
+          <!-- DONATE NOW -->
           <a class="nav-donate" href="#donate">
             Donate Now
             <i class="fa-solid fa-hand-holding-heart donateIcon"></i>
           </a>
+
+          <!-- BE A SPONSOR -->
           <a class="nav-sponsor" href="#sponsor">
             Be a Sponsor
             <i class="fa-solid fa-hand-holding-hand sponsorIcon"></i>
           </a>
+
+          <!-- ZAKAT CALCULATOR -->
+          <button
+            type="button"
+            class="zakat-fab"
+            id="zakat-fab"
+            aria-haspopup="dialog"
+            aria-controls="zakat-panel"
+            aria-expanded="false"
+          >
+            <span class="zakat-fab-long">Zakat Calculator</span>
+            <span class="zakat-fab-short">Zakat</span>
+            <i class="fa-solid fa-calculator zakatIcon " aria-hidden="true"></i>
+          </button>
+
+          <div class="zakat-overlay" id="zakat-overlay" hidden>
+            <div class="zakat-backdrop" data-zakat-close></div>
+            <section
+              class="zakat-panel"
+              id="zakat-panel"
+              role="dialog"
+              aria-modal="true"
+              aria-labelledby="zakat-title"
+              tabindex="-1"
+              lang="en"
+              dir="ltr"
+            >
+              <header class="zakat-head">
+                <span class="zakat-head-icon" aria-hidden="true">
+                  <i class="fa-solid fa-hand-holding-dollar"></i>
+                </span>
+
+                <div class="zakat-head-text">
+                  <h2 id="zakat-title" data-i18n="title">Zakat Calculator</h2>
+                  <p data-i18n="subtitle">
+                    2.5% of your wealth, once it reaches the Nisab
+                  </p>
+                </div>
+
+                <button
+                  type="button"
+                  class="zakat-close"
+                  data-zakat-close
+                  aria-label="Close Zakat calculator"
+                  data-i18n-aria="closeAria"
+                >
+                  <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+                </button>
+              </header>
+
+              <div class="zakat-body">
+                <!-- English / Urdu -->
+                <div class="zakat-lang" dir="ltr">
+                  <div
+                    class="zakat-lang-inner"
+                    role="group"
+                    aria-label="Language / زبان"
+                  >
+                    <button
+                      type="button"
+                      class="zakat-lang-btn"
+                      data-zakat-lang="en"
+                      lang="en"
+                      aria-pressed="true"
+                    >
+                      English
+                    </button>
+                    <button
+                      type="button"
+                      class="zakat-lang-btn"
+                      data-zakat-lang="ur"
+                      lang="ur"
+                      aria-pressed="false"
+                    >
+                      اردو
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Quick / Detailed -->
+                <div
+                  class="zakat-tabs"
+                  role="tablist"
+                  aria-label="Calculator type"
+                  data-i18n-aria="tabsAria"
+                >
+                  <button
+                    type="button"
+                    role="tab"
+                    id="zakat-tab-simple"
+                    aria-selected="true"
+                    aria-controls="zakat-simple"
+                    data-zakat-mode="simple"
+                    data-i18n="tabSimple"
+                  >
+                    Quick
+                  </button>
+                  <button
+                    type="button"
+                    role="tab"
+                    id="zakat-tab-detail"
+                    aria-selected="false"
+                    aria-controls="zakat-detail"
+                    tabindex="-1"
+                    data-zakat-mode="detail"
+                    data-i18n="tabDetail"
+                  >
+                    Detailed
+                  </button>
+                </div>
+
+                <!-- QUICK: one total -->
+                <div
+                  id="zakat-simple"
+                  role="tabpanel"
+                  aria-labelledby="zakat-tab-simple"
+                >
+                  <div class="zakat-field">
+                    <label for="zakat-wealth" data-i18n="simpleLabel">
+                      Total zakatable wealth
+                    </label>
+                    <div class="zakat-input">
+                      <span>PKR</span>
+                      <input
+                        type="text"
+                        id="zakat-wealth"
+                        inputmode="numeric"
+                        autocomplete="off"
+                        placeholder="e.g. 500,000"
+                        data-i18n-placeholder="simplePlaceholder"
+                      />
+                    </div>
+                    <small data-i18n="simpleHint">
+                      Cash, bank savings, gold, silver, business goods and money
+                      owed to you, minus the debts you must pay now.
+                    </small>
+                  </div>
+                </div>
+
+                <!-- DETAILED: one box per kind of wealth -->
+                <div
+                  id="zakat-detail"
+                  role="tabpanel"
+                  aria-labelledby="zakat-tab-detail"
+                  hidden
+                >
+                  <div class="zakat-field">
+                    <label for="zakat-cash" data-i18n="cashLabel">
+                      Cash in hand and bank accounts
+                    </label>
+                    <div class="zakat-input">
+                      <span>PKR</span>
+                      <input
+                        type="text"
+                        id="zakat-cash"
+                        inputmode="numeric"
+                        autocomplete="off"
+                        placeholder="0"
+                      />
+                    </div>
+                  </div>
+
+                  <div class="zakat-field">
+                    <label for="zakat-gold" data-i18n="goldLabel">
+                      Gold you own (jewellery too)
+                    </label>
+                    <div class="zakat-input">
+                      <input
+                        type="text"
+                        id="zakat-gold"
+                        inputmode="decimal"
+                        autocomplete="off"
+                        placeholder="0"
+                      />
+                      <select
+                        id="zakat-gold-unit"
+                        aria-label="Gold weight unit"
+                        data-i18n-aria="goldUnitAria"
+                      >
+                        <option value="tola" data-i18n="unitTola">tola</option>
+                        <option value="gram" data-i18n="unitGram">gram</option>
+                      </select>
+                    </div>
+                    <small id="zakat-gold-hint"></small>
+                  </div>
+
+                  <div class="zakat-field">
+                    <label for="zakat-silver" data-i18n="silverLabel">
+                      Silver you own
+                    </label>
+                    <div class="zakat-input">
+                      <input
+                        type="text"
+                        id="zakat-silver"
+                        inputmode="decimal"
+                        autocomplete="off"
+                        placeholder="0"
+                      />
+                      <select
+                        id="zakat-silver-unit"
+                        aria-label="Silver weight unit"
+                        data-i18n-aria="silverUnitAria"
+                      >
+                        <option value="tola" data-i18n="unitTola">tola</option>
+                        <option value="gram" data-i18n="unitGram">gram</option>
+                      </select>
+                    </div>
+                    <small id="zakat-silver-hint"></small>
+                  </div>
+
+                  <div class="zakat-field">
+                    <label for="zakat-business" data-i18n="businessLabel">
+                      Business goods and investments
+                    </label>
+                    <div class="zakat-input">
+                      <span>PKR</span>
+                      <input
+                        type="text"
+                        id="zakat-business"
+                        inputmode="numeric"
+                        autocomplete="off"
+                        placeholder="0"
+                      />
+                    </div>
+                    <small data-i18n="businessHint">
+                      Stock for sale, shares, prize bonds, savings certificates.
+                    </small>
+                  </div>
+
+                  <div class="zakat-field">
+                    <label for="zakat-receivable" data-i18n="receivableLabel">
+                      Money owed to you
+                    </label>
+                    <div class="zakat-input">
+                      <span>PKR</span>
+                      <input
+                        type="text"
+                        id="zakat-receivable"
+                        inputmode="numeric"
+                        autocomplete="off"
+                        placeholder="0"
+                      />
+                    </div>
+                    <small data-i18n="receivableHint">
+                      Only what you expect to get back.
+                    </small>
+                  </div>
+
+                  <div class="zakat-field">
+                    <label for="zakat-debts" data-i18n="debtsLabel">
+                      Debts you must pay now
+                    </label>
+                    <div class="zakat-input">
+                      <span>PKR</span>
+                      <input
+                        type="text"
+                        id="zakat-debts"
+                        inputmode="numeric"
+                        autocomplete="off"
+                        placeholder="0"
+                      />
+                    </div>
+                    <small data-i18n="debtsHint">
+                      This amount is taken off your total.
+                    </small>
+                  </div>
+                </div>
+
+                <!-- RESULT -->
+                <div class="zakat-result-card" aria-live="polite">
+                  <span class="zakat-result-label" data-i18n="resultLabel">
+                    Your Zakat
+                  </span>
+                  <output
+                    class="zakat-result"
+                    id="zakat-result"
+                    for="zakat-wealth"
+                  >
+                    PKR 0
+                  </output>
+                  <p class="zakat-status" id="zakat-status">
+                    Enter your wealth to see your Zakat.
+                  </p>
+
+                  <dl class="zakat-breakdown" id="zakat-breakdown" hidden>
+                    <dt data-i18n="totalLabel">Your zakatable wealth</dt>
+                    <dd id="zakat-total">PKR 0</dd>
+                    <dt id="zakat-nisab-label">Nisab</dt>
+                    <dd id="zakat-nisab">PKR 0</dd>
+                  </dl>
+                </div>
+
+                <p class="zakat-note">
+                  <strong data-i18n="rememberLabel">Remember:</strong>
+                  <span data-i18n="rememberText">
+                    Zakat is due when your wealth has stayed at or above the
+                    Nisab for one full lunar year. If you are unsure, please ask
+                    a scholar.
+                  </span>
+                </p>
+                <p class="zakat-note" id="zakat-rates"></p>
+
+                <div class="zakat-actions">
+                  <button
+                    type="button"
+                    class="zakat-donate-btn"
+                    id="zakat-donate-btn"
+                    aria-disabled="true"
+                  >
+                    <i
+                      class="fa-solid fa-hand-holding-heart"
+                      aria-hidden="true"
+                    ></i>
+                    <span data-i18n="donate">Donate Zakat</span>
+                  </button>
+                  <button
+                    type="button"
+                    class="zakat-reset"
+                    id="zakat-reset"
+                    data-i18n="reset"
+                  >
+                    Reset
+                  </button>
+                </div>
+
+                <p class="zakat-privacy">
+                  <i class="fa-solid fa-lock" aria-hidden="true"></i>
+                  <span data-i18n="privacy">
+                    Your numbers stay in your browser. We never receive them.
+                  </span>
+                </p>
+              </div>
+            </section>
+          </div>
         </div>
       </div>
+
+      <!-- TYPING / PROJECT BAR -->
       <div class="typing-content">
         <p class="typing-heading">
           <span class="static">You Can Donate</span>
@@ -84,7 +426,6 @@
              background of its own. The menu itself is the <nav> below. -->
         <button
           class="menu-toggle"
-          type="button"
           id="menu-toggle"
           aria-label="Open Menu"
           aria-expanded="false"
@@ -93,38 +434,35 @@
           <i class="fa-solid fa-bars"></i>
         </button>
       </div>
+
+      <!-- NAVBAR -->
       <section class="main-header">
         <div class="container-five">
           <nav class="main-nav" id="nav-links">
-            <button
-              type="button"
-              class="close-btn"
-              id="close-btn"
-              aria-label="Close Menu"
-            >
+            <button class="close-btn" id="close-btn" aria-label="Close Menu">
               <i class="fa-solid fa-xmark"></i>
             </button>
             <ul class="nav-list">
               <li>
-                <a href="index.html" class="nav-link active">
+                <a href="../../index.html" class="nav-link">
                   <i class="fa-solid fa-house"></i>
                   <span>Home</span>
                 </a>
               </li>
               <li>
-                <a href="pages/about/about.html" class="nav-link">
+                <a href="../../pages/about/about.html" class="nav-link active">
                   <i class="fa-solid fa-circle-info"></i>
                   <span>About</span>
                 </a>
               </li>
               <li>
-                <a href="pages/ourMission/mission.html" class="nav-link">
+                <a href="../../pages/ourMission/mission.html" class="nav-link">
                   <i class="fas fa-hands-holding-child"></i>
                   <span>Our Mission</span>
                 </a>
               </li>
               <li>
-                <a href="pages/contactUs/contact.html" class="nav-link">
+                <a href="../../pages/contactUs/contact.html" class="nav-link">
                   <i class="fa-solid fa-envelope"></i>
                   <span>Contact</span>
                 </a>
@@ -143,25 +481,33 @@
                       <i class="fa-solid fa-circle-dot"></i>
                       <span>Core Projects</span>
                     </div>
-                    <a href="projects/coreProjects/sponsorAChild/achild1.html">
+                    <a
+                      href="../../projects/coreProjects/sponsorAChild/achild1.html"
+                    >
                       <i class="fa-solid fa-child-reaching"></i>
                       Sponsor A Child
                     </a>
-                    <a href="projects/coreProjects/rashanDrive/rashan.html">
+                    <a
+                      href="../../projects/coreProjects/rashanDrive/rashan.html"
+                    >
                       <i class="fa-solid fa-bowl-food"></i>
                       Rashan Drive
                     </a>
-                    <a href="projects/coreProjects/rozgarSetup/rozgar.html">
+                    <a
+                      href="../../projects/coreProjects/rozgarSetup/rozgar.html"
+                    >
                       <i class="fa-solid fa-briefcase"></i>
                       Rozgar Setup
                     </a>
                     <a
-                      href="projects/coreProjects/khidmatMasjidMadaris/masjid.html"
+                      href="../../projects/coreProjects/khidmatMasjidMadaris/masjid.html"
                     >
                       <i class="fa-solid fa-mosque"></i>
                       Khidmat Masjid-O-Madraris
                     </a>
-                    <a href="projects/coreProjects/medicalAid/medical.html">
+                    <a
+                      href="../../projects/coreProjects/medicalAid/medical.html"
+                    >
                       <i class="fa-solid fa-kit-medical"></i>
                       Medical Aid
                     </a>
@@ -172,43 +518,43 @@
                       <span>Seasonal Projects</span>
                     </div>
                     <a
-                      href="projects/seasonalProjects/clothingDrive/clothing.html"
+                      href="../../projects/seasonalProjects/clothingDrive/clothing.html"
                     >
                       <i class="fa-solid fa-shirt"></i>
                       Clothing Drive
                     </a>
                     <a
-                      href="projects/seasonalProjects/dawat_e_Iftar/iftar.html"
+                      href="../../projects/seasonalProjects/dawat_e_Iftar/iftar.html"
                     >
                       <i class="fa-solid fa-utensils"></i>
                       Dawat e Iftari
                     </a>
                     <a
-                      href="projects/seasonalProjects/beatTheHeat/beattheheat.html"
+                      href="../../projects/seasonalProjects/beatTheHeat/beattheheat.html"
                     >
                       <i class="fa-solid fa-sun"></i>
                       Beat The Heat
                     </a>
                     <a
-                      href="projects/seasonalProjects/waqfQurbani/qurbane.html"
+                      href="../../projects/seasonalProjects/waqfQurbani/qurbane.html"
                     >
                       <i class="fa-solid fa-hand-holding-heart"></i>
                       Waqf Qurbani
                     </a>
                     <a
-                      href="projects/seasonalProjects/plantationDrive/Plantation.html"
+                      href="../../projects/seasonalProjects/plantationDrive/Plantation.html"
                     >
                       <i class="fa-solid fa-seedling"></i>
                       Plantation Drive
                     </a>
                     <a
-                      href="projects/seasonalProjects/corporateSocialResponsibility/(CSR).html"
+                      href="../../projects/seasonalProjects/corporateSocialResponsibility/(CSR).html"
                     >
                       <i class="fa-solid fa-building"></i>
                       CSR Responsibility
                     </a>
                     <a
-                      href="projects/seasonalProjects/floodRelief/flooddrive.html"
+                      href="../../projects/seasonalProjects/floodRelief/flooddrive.html"
                     >
                       <i class="fa-solid fa-house-flood-water"></i>
                       Flood Relief Drive
@@ -222,6 +568,13 @@
       </section>
     </header>
 
+    <!-- =====================================================
+       MAIN PAGE SECTION
+  ====================================================== -->
+
+    <!-- =========================
+       HERO SECTION - DARK
+  ========================== -->
     <main id="main-content">
       <div class="section-container">
         <section class="hero-premium">
@@ -236,8 +589,8 @@
             <h2 class="hero-neki">نیکی کا سفر</h2>
 
             <h1 class="hero-heading">
-              Serving Humanity.
-              <span>Empowering Lives.</span>
+              Serving Humanity
+              <span>Empowering Lives</span>
             </h1>
 
             <p class="hero-description">
@@ -275,6 +628,10 @@
         </section>
       </div>
 
+    <!-- =========================
+       OUR IMPACT - LIGHT
+  ========================== -->
+
       <section class="impact-section">
         <div class="impact-header">
           <span class="impact-label">
@@ -300,6 +657,10 @@
           <!-- Stat boxes are rendered from IMPACT_STATS in script.js -->
         </div>
       </section>
+
+    <!-- ===============================
+       WHAT'S COMING NEXT PROJECT -DARK
+  =================================== -->
 
       <section class="upcoming-section" id="upcoming-projects">
         <div class="upcoming-bg-orb orb-one"></div>
@@ -392,9 +753,9 @@
                 Seasonal Initiative
               </div>
 
-              <img src="Images/clothes-new.jpeg" alt="Winter Clothing Drive" />
+              <img src="Images/clothes-new.jpeg" alt="Winter Clothing Drive"/>
 
-              <div class="image-shade"></div>
+              <!-- <div class="image-shade"></div> -->
             </div>
 
             <div class="upcoming-content">
@@ -414,10 +775,10 @@
                 to those who need support.
               </p>
 
-              <p>
+              <!-- <p>
                 The initiative will focus on collecting and distributing useful
                 winter essentials to deserving families.
-              </p>
+              </p> -->
 
               <div class="project-footer">
                 <span class="project-note">
@@ -485,6 +846,10 @@
           </article>
         </div>
       </section>
+
+    <!-- =========================
+       OUR GALLERY - LIGHT
+  ========================== -->
 
       <section class="project-gallery-section" id="gallery">
         <div class="project-gallery-container">
@@ -661,6 +1026,10 @@
         </div>
       </div>
 
+    <!-- =========================
+       VOLUNTEERS SECTION - DARK
+  ========================== -->
+
       <section class="volunteers-section">
         <div class="volunteers-header">
           <span class="volunteers-label">
@@ -717,512 +1086,281 @@
         </div>
       </section>
 
-      <div class="people-section">
+      <!-- =====================================================
+        PROJECTS SLIDER  -  LIGHT
+      ====================================================== -->
+
+      <section class="people-section" aria-label="Our projects">
         <div class="people-track" id="peopleTrack">
-          <a href="projects/coreProjects/sponsorAChild/achild1.html">
-            <div class="person">
-              <img src="Images/Logos/childSlide.png" alt="sponsorAChild" />
-            </div>
-          </a>
+          <!-- ==============================
+          FIRST SET — 12 LOGOS
+          =============================== -->
 
-          <a href="projects/coreProjects/rashanDrive/rashan.html">
-            <div class="person">
-              <img src="Images/Logos/rashanSlide.png" alt="rashanDrive" />
-            </div>
-          </a>
-
-          <a href="projects/coreProjects/rozgarSetup/rozgar.html">
-            <div class="person">
-              <img src="Images/Logos/rozgarSlide.png" alt="rozgarSetup" />
-            </div>
-          </a>
-
-          <a href="projects/coreProjects/khidmatMasjidMadaris/masjid.html">
+          <a href="../../projects/coreProjects/sponsorAChild/achild1.html">
             <div class="person">
               <img
-                src="Images/Logos/masjidSlide.png"
+                src="../../Images/Logos/childSlide.png"
+                alt="sponsorAChild"
+              />
+            </div>
+          </a>
+
+          <a href="../../projects/coreProjects/rashanDrive/rashan.html">
+            <div class="person">
+              <img src="../../Images/Logos/rashanSlide.png" alt="rashanDrive" />
+            </div>
+          </a>
+
+          <a href="../../projects/coreProjects/rozgarSetup/rozgar.html">
+            <div class="person">
+              <img src="../../Images/Logos/rozgarSlide.png" alt="rozgarSetup" />
+            </div>
+          </a>
+
+          <a
+            href="../../projects/coreProjects/khidmatMasjidMadaris/masjid.html"
+          >
+            <div class="person">
+              <img
+                src="../../Images/Logos/masjidSlide.png"
                 alt="khidmat_Masjid_o_Madaris"
               />
             </div>
           </a>
 
-          <a href="projects/coreProjects/medicalAid/medical.html">
+          <a href="../../projects/coreProjects/medicalAid/medical.html">
             <div class="person">
-              <img src="Images/Logos/medicalSlide.png" alt="medicalAid" />
+              <img src="../../Images/Logos/medicalSlide.png" alt="medicalAid" />
             </div>
           </a>
 
-          <a href="projects/seasonalProjects/clothingDrive/clothing.html">
-            <div class="person">
-              <img src="Images/Logos/clothingSlide.png" alt="clothingDrive" />
-            </div>
-          </a>
-
-          <a href="projects/seasonalProjects/dawat_e_Iftar/iftar.html">
-            <div class="person">
-              <img src="Images/Logos/iftarSlide.png" alt="dawat_e_Iftar" />
-            </div>
-          </a>
-
-          <a href="projects/seasonalProjects/beatTheHeat/beattheheat.html">
-            <div class="person">
-              <img src="Images/Logos/heatSlide.png" alt="beatTheHeat" />
-            </div>
-          </a>
-
-          <a href="projects/seasonalProjects/waqfQurbani/qurbane.html">
-            <div class="person">
-              <img src="Images/Logos/qurbaniSlide.png" alt="waqfQurbani" />
-            </div>
-          </a>
-
-          <a href="projects/seasonalProjects/plantationDrive/Plantation.html">
+          <a href="../../projects/seasonalProjects/clothingDrive/clothing.html">
             <div class="person">
               <img
-                src="Images/Logos/plantationSlide.png"
+                src="../../Images/Logos/clothingSlide.png"
+                alt="clothingDrive"
+              />
+            </div>
+          </a>
+
+          <a href="../../projects/seasonalProjects/dawat_e_Iftar/iftar.html">
+            <div class="person">
+              <img
+                src="../../Images/Logos/iftarSlide.png"
+                alt="dawat_e_Iftar"
+              />
+            </div>
+          </a>
+
+          <a
+            href="../../projects/seasonalProjects/beatTheHeat/beattheheat.html"
+          >
+            <div class="person">
+              <img src="../../Images/Logos/heatSlide.png" alt="beatTheHeat" />
+            </div>
+          </a>
+
+          <a href="../../projects/seasonalProjects/waqfQurbani/qurbane.html">
+            <div class="person">
+              <img
+                src="../../Images/Logos/qurbaniSlide.png"
+                alt="waqfQurbani"
+              />
+            </div>
+          </a>
+
+          <a
+            href="../../projects/seasonalProjects/plantationDrive/Plantation.html"
+          >
+            <div class="person">
+              <img
+                src="../../Images/Logos/plantationSlide.png"
                 alt="plantationDrive"
               />
             </div>
           </a>
 
           <a
-            href="projects/seasonalProjects/corporateSocialResponsibility/(CSR).html"
+            href="../../projects/seasonalProjects/corporateSocialResponsibility/(CSR).html"
           >
             <div class="person">
-              <img src="Images/Logos/csrSlide.png" alt="csrResponsibility" />
+              <img
+                src="../../Images/Logos/csrSlide.png"
+                alt="csrResponsibility"
+              />
             </div>
           </a>
 
-          <a href="projects/seasonalProjects/floodRelief/flooddrive.html">
+          <a href="../../projects/seasonalProjects/floodRelief/flooddrive.html">
             <div class="person">
-              <img src="Images/Logos/floodSlide.png" alt="floodRelief" />
+              <img src="../../Images/Logos/floodSlide.png" alt="floodRelief" />
             </div>
           </a>
 
-          <a href="projects/coreProjects/sponsorAChild/achild1.html">
-            <div class="person">
-              <img src="Images/Logos/childSlide.png" alt="sponsorAChild" />
-            </div>
-          </a>
+          <!-- ==============================
+          SECOND SET — DUPLICATE 12 LOGOS
+          FOR SEAMLESS INFINITE SLIDER
+          =============================== -->
 
-          <a href="projects/coreProjects/rashanDrive/rashan.html">
-            <div class="person">
-              <img src="Images/Logos/rashanSlide.png" alt="rashanDrive" />
-            </div>
-          </a>
-
-          <a href="projects/coreProjects/rozgarSetup/rozgar.html">
-            <div class="person">
-              <img src="Images/Logos/rozgarSlide.png" alt="rozgarSetup" />
-            </div>
-          </a>
-
-          <a href="projects/coreProjects/khidmatMasjidMadaris/masjid.html">
+          <a
+            tabindex="-1"
+            aria-hidden="true"
+            href="../../projects/coreProjects/sponsorAChild/achild1.html"
+          >
             <div class="person">
               <img
-                src="Images/Logos/masjidSlide.png"
+                src="../../Images/Logos/childSlide.png"
+                alt="sponsorAChild"
+              />
+            </div>
+          </a>
+
+          <a
+            tabindex="-1"
+            aria-hidden="true"
+            href="../../projects/coreProjects/rashanDrive/rashan.html"
+          >
+            <div class="person">
+              <img src="../../Images/Logos/rashanSlide.png" alt="rashanDrive" />
+            </div>
+          </a>
+
+          <a
+            tabindex="-1"
+            aria-hidden="true"
+            href="../../projects/coreProjects/rozgarSetup/rozgar.html"
+          >
+            <div class="person">
+              <img src="../../Images/Logos/rozgarSlide.png" alt="rozgarSetup" />
+            </div>
+          </a>
+
+          <a
+            tabindex="-1"
+            aria-hidden="true"
+            href="../../projects/coreProjects/khidmatMasjidMadaris/masjid.html"
+          >
+            <div class="person">
+              <img
+                src="../../Images/Logos/masjidSlide.png"
                 alt="khidmat_Masjid_o_Madaris"
               />
             </div>
           </a>
 
-          <a href="projects/coreProjects/medicalAid/medical.html">
+          <a
+            tabindex="-1"
+            aria-hidden="true"
+            href="../../projects/coreProjects/medicalAid/medical.html"
+          >
             <div class="person">
-              <img src="Images/Logos/medicalSlide.png" alt="medicalAid" />
+              <img src="../../Images/Logos/medicalSlide.png" alt="medicalAid" />
             </div>
           </a>
 
-          <a href="projects/seasonalProjects/clothingDrive/clothing.html">
-            <div class="person">
-              <img src="Images/Logos/clothingSlide.png" alt="clothingDrive" />
-            </div>
-          </a>
-
-          <a href="projects/seasonalProjects/dawat_e_Iftar/iftar.html">
-            <div class="person">
-              <img src="Images/Logos/iftarSlide.png" alt="dawat_e_Iftar" />
-            </div>
-          </a>
-
-          <a href="projects/seasonalProjects/beatTheHeat/beattheheat.html">
-            <div class="person">
-              <img src="Images/Logos/heatSlide.png" alt="beatTheHeat" />
-            </div>
-          </a>
-
-          <a href="projects/seasonalProjects/waqfQurbani/qurbane.html">
-            <div class="person">
-              <img src="Images/Logos/qurbaniSlide.png" alt="waqfQurbani" />
-            </div>
-          </a>
-
-          <a href="projects/seasonalProjects/plantationDrive/Plantation.html">
+          <a
+            tabindex="-1"
+            aria-hidden="true"
+            href="../../projects/seasonalProjects/clothingDrive/clothing.html"
+          >
             <div class="person">
               <img
-                src="Images/Logos/plantationSlide.png"
+                src="../../Images/Logos/clothingSlide.png"
+                alt="clothingDrive"
+              />
+            </div>
+          </a>
+
+          <a
+            tabindex="-1"
+            aria-hidden="true"
+            href="../../projects/seasonalProjects/dawat_e_Iftar/iftar.html"
+          >
+            <div class="person">
+              <img
+                src="../../Images/Logos/iftarSlide.png"
+                alt="dawat_e_Iftar"
+              />
+            </div>
+          </a>
+
+          <a
+            tabindex="-1"
+            aria-hidden="true"
+            href="../../projects/seasonalProjects/beatTheHeat/beattheheat.html"
+          >
+            <div class="person">
+              <img src="../../Images/Logos/heatSlide.png" alt="beatTheHeat" />
+            </div>
+          </a>
+
+          <a
+            tabindex="-1"
+            aria-hidden="true"
+            href="../../projects/seasonalProjects/waqfQurbani/qurbane.html"
+          >
+            <div class="person">
+              <img
+                src="../../Images/Logos/qurbaniSlide.png"
+                alt="waqfQurbani"
+              />
+            </div>
+          </a>
+
+          <a
+            tabindex="-1"
+            aria-hidden="true"
+            href="../../projects/seasonalProjects/plantationDrive/Plantation.html"
+          >
+            <div class="person">
+              <img
+                src="../../Images/Logos/plantationSlide.png"
                 alt="plantationDrive"
               />
             </div>
           </a>
 
           <a
-            href="projects/seasonalProjects/corporateSocialResponsibility/(CSR).html"
+            tabindex="-1"
+            aria-hidden="true"
+            href="../../projects/seasonalProjects/corporateSocialResponsibility/(CSR).html"
           >
             <div class="person">
-              <img src="Images/Logos/csrSlide.png" alt="csrResponsibility" />
+              <img
+                src="../../Images/Logos/csrSlide.png"
+                alt="csrResponsibility"
+              />
             </div>
           </a>
 
-          <a href="projects/seasonalProjects/floodRelief/flooddrive.html">
+          <a
+            tabindex="-1"
+            aria-hidden="true"
+            href="../../projects/seasonalProjects/floodRelief/flooddrive.html"
+          >
             <div class="person">
-              <img src="Images/Logos/floodSlide.png" alt="floodRelief" />
+              <img src="../../Images/Logos/floodSlide.png" alt="floodRelief" />
             </div>
           </a>
         </div>
-      </div>
+      </section>
     </main>
 
     <!-- =====================================================
-       ZAKAT CALCULATOR
-       A small button (bottom-left). It opens a card (laptop) or a bottom
-       sheet (phone). English / اردو switch inside the card. The sone/chandi
-       rates for the Nisab live in zakat-config.js, the logic and the Urdu
-       words are in the page's script file (data-i18n = translation key).
+      FOOTER  -  DARK
     ====================================================== -->
-
-    <button
-      type="button"
-      class="zakat-fab"
-      id="zakat-fab"
-      aria-haspopup="dialog"
-      aria-controls="zakat-panel"
-      aria-expanded="false"
-    >
-      <i class="fa-solid fa-calculator" aria-hidden="true"></i>
-      <span class="zakat-fab-long">Zakat Calculator</span>
-      <span class="zakat-fab-short">Zakat</span>
-    </button>
-
-    <div class="zakat-overlay" id="zakat-overlay" hidden>
-      <div class="zakat-backdrop" data-zakat-close></div>
-
-      <section
-        class="zakat-panel"
-        id="zakat-panel"
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby="zakat-title"
-        tabindex="-1"
-        lang="en"
-        dir="ltr"
-      >
-        <header class="zakat-head">
-          <span class="zakat-head-icon" aria-hidden="true">
-            <i class="fa-solid fa-hand-holding-dollar"></i>
-          </span>
-
-          <div class="zakat-head-text">
-            <h2 id="zakat-title" data-i18n="title">Zakat Calculator</h2>
-            <p data-i18n="subtitle">
-              2.5% of your wealth, once it reaches the Nisab
-            </p>
-          </div>
-
-          <button
-            type="button"
-            class="zakat-close"
-            data-zakat-close
-            aria-label="Close Zakat calculator"
-            data-i18n-aria="closeAria"
-          >
-            <i class="fa-solid fa-xmark" aria-hidden="true"></i>
-          </button>
-        </header>
-
-        <div class="zakat-body">
-          <!-- English / Urdu -->
-          <div class="zakat-lang" dir="ltr">
-            <div
-              class="zakat-lang-inner"
-              role="group"
-              aria-label="Language / زبان"
-            >
-              <button
-                type="button"
-                class="zakat-lang-btn"
-                data-zakat-lang="en"
-                lang="en"
-                aria-pressed="true"
-              >
-                English
-              </button>
-              <button
-                type="button"
-                class="zakat-lang-btn"
-                data-zakat-lang="ur"
-                lang="ur"
-                aria-pressed="false"
-              >
-                اردو
-              </button>
-            </div>
-          </div>
-
-          <!-- Quick / Detailed -->
-          <div
-            class="zakat-tabs"
-            role="tablist"
-            aria-label="Calculator type"
-            data-i18n-aria="tabsAria"
-          >
-            <button
-              type="button"
-              role="tab"
-              id="zakat-tab-simple"
-              aria-selected="true"
-              aria-controls="zakat-simple"
-              data-zakat-mode="simple"
-              data-i18n="tabSimple"
-            >
-              Quick
-            </button>
-            <button
-              type="button"
-              role="tab"
-              id="zakat-tab-detail"
-              aria-selected="false"
-              aria-controls="zakat-detail"
-              tabindex="-1"
-              data-zakat-mode="detail"
-              data-i18n="tabDetail"
-            >
-              Detailed
-            </button>
-          </div>
-
-          <!-- QUICK: one total -->
-          <div
-            id="zakat-simple"
-            role="tabpanel"
-            aria-labelledby="zakat-tab-simple"
-          >
-            <div class="zakat-field">
-              <label for="zakat-wealth" data-i18n="simpleLabel">
-                Total zakatable wealth
-              </label>
-              <div class="zakat-input">
-                <span>PKR</span>
-                <input
-                  type="text"
-                  id="zakat-wealth"
-                  inputmode="numeric"
-                  autocomplete="off"
-                  placeholder="e.g. 500,000"
-                  data-i18n-placeholder="simplePlaceholder"
-                />
-              </div>
-              <small data-i18n="simpleHint">
-                Cash, bank savings, gold, silver, business goods and money owed
-                to you, minus the debts you must pay now.
-              </small>
-            </div>
-          </div>
-
-          <!-- DETAILED: one box per kind of wealth -->
-          <div
-            id="zakat-detail"
-            role="tabpanel"
-            aria-labelledby="zakat-tab-detail"
-            hidden
-          >
-            <div class="zakat-field">
-              <label for="zakat-cash" data-i18n="cashLabel">
-                Cash in hand and bank accounts
-              </label>
-              <div class="zakat-input">
-                <span>PKR</span>
-                <input
-                  type="text"
-                  id="zakat-cash"
-                  inputmode="numeric"
-                  autocomplete="off"
-                  placeholder="0"
-                />
-              </div>
-            </div>
-
-            <div class="zakat-field">
-              <label for="zakat-gold" data-i18n="goldLabel">
-                Gold you own (jewellery too)
-              </label>
-              <div class="zakat-input">
-                <input
-                  type="text"
-                  id="zakat-gold"
-                  inputmode="decimal"
-                  autocomplete="off"
-                  placeholder="0"
-                />
-                <select
-                  id="zakat-gold-unit"
-                  aria-label="Gold weight unit"
-                  data-i18n-aria="goldUnitAria"
-                >
-                  <option value="tola" data-i18n="unitTola">tola</option>
-                  <option value="gram" data-i18n="unitGram">gram</option>
-                </select>
-              </div>
-              <small id="zakat-gold-hint"></small>
-            </div>
-
-            <div class="zakat-field">
-              <label for="zakat-silver" data-i18n="silverLabel">
-                Silver you own
-              </label>
-              <div class="zakat-input">
-                <input
-                  type="text"
-                  id="zakat-silver"
-                  inputmode="decimal"
-                  autocomplete="off"
-                  placeholder="0"
-                />
-                <select
-                  id="zakat-silver-unit"
-                  aria-label="Silver weight unit"
-                  data-i18n-aria="silverUnitAria"
-                >
-                  <option value="tola" data-i18n="unitTola">tola</option>
-                  <option value="gram" data-i18n="unitGram">gram</option>
-                </select>
-              </div>
-              <small id="zakat-silver-hint"></small>
-            </div>
-
-            <div class="zakat-field">
-              <label for="zakat-business" data-i18n="businessLabel">
-                Business goods and investments
-              </label>
-              <div class="zakat-input">
-                <span>PKR</span>
-                <input
-                  type="text"
-                  id="zakat-business"
-                  inputmode="numeric"
-                  autocomplete="off"
-                  placeholder="0"
-                />
-              </div>
-              <small data-i18n="businessHint">
-                Stock for sale, shares, prize bonds, savings certificates.
-              </small>
-            </div>
-
-            <div class="zakat-field">
-              <label for="zakat-receivable" data-i18n="receivableLabel">
-                Money owed to you
-              </label>
-              <div class="zakat-input">
-                <span>PKR</span>
-                <input
-                  type="text"
-                  id="zakat-receivable"
-                  inputmode="numeric"
-                  autocomplete="off"
-                  placeholder="0"
-                />
-              </div>
-              <small data-i18n="receivableHint">
-                Only what you expect to get back.
-              </small>
-            </div>
-
-            <div class="zakat-field">
-              <label for="zakat-debts" data-i18n="debtsLabel">
-                Debts you must pay now
-              </label>
-              <div class="zakat-input">
-                <span>PKR</span>
-                <input
-                  type="text"
-                  id="zakat-debts"
-                  inputmode="numeric"
-                  autocomplete="off"
-                  placeholder="0"
-                />
-              </div>
-              <small data-i18n="debtsHint">
-                This amount is taken off your total.
-              </small>
-            </div>
-          </div>
-
-          <!-- RESULT -->
-          <div class="zakat-result-card" aria-live="polite">
-            <span class="zakat-result-label" data-i18n="resultLabel">
-              Your Zakat
-            </span>
-            <output class="zakat-result" id="zakat-result" for="zakat-wealth">
-              PKR 0
-            </output>
-            <p class="zakat-status" id="zakat-status">
-              Enter your wealth to see your Zakat.
-            </p>
-
-            <dl class="zakat-breakdown" id="zakat-breakdown" hidden>
-              <dt data-i18n="totalLabel">Your zakatable wealth</dt>
-              <dd id="zakat-total">PKR 0</dd>
-              <dt id="zakat-nisab-label">Nisab</dt>
-              <dd id="zakat-nisab">PKR 0</dd>
-            </dl>
-          </div>
-
-          <p class="zakat-note">
-            <strong data-i18n="rememberLabel">Remember:</strong>
-            <span data-i18n="rememberText">
-              Zakat is due when your wealth has stayed at or above the Nisab for
-              one full lunar year. If you are unsure, please ask a scholar.
-            </span>
-          </p>
-          <p class="zakat-note" id="zakat-rates"></p>
-
-          <div class="zakat-actions">
-            <button
-              type="button"
-              class="zakat-donate-btn"
-              id="zakat-donate-btn"
-              aria-disabled="true"
-            >
-              <i class="fa-solid fa-hand-holding-heart" aria-hidden="true"></i>
-              <span data-i18n="donate">Donate Zakat</span>
-            </button>
-            <button
-              type="button"
-              class="zakat-reset"
-              id="zakat-reset"
-              data-i18n="reset"
-            >
-              Reset
-            </button>
-          </div>
-
-          <p class="zakat-privacy">
-            <i class="fa-solid fa-lock" aria-hidden="true"></i>
-            <span data-i18n="privacy">
-              Your numbers stay in your browser. We never receive them.
-            </span>
-          </p>
-        </div>
-      </section>
-    </div>
 
     <footer class="footer">
       <div class="footer-container">
+        <!-- ===============================
+           FOOTER ABOUT
+      ================================ -->
+
         <div class="footer-col">
           <div class="welfareLogoFooter">
-            <a href="index.html" class="footerLogo">
+            <a href="#" class="footerLogo">
               <img
-                src="Images/Logos/welfareLogo1.png"
+                src="../../Images/Logos/welfareLogo1.png"
                 alt="Serving Humanity Welfare Foundation"
                 class="foundationFooterLogo"
               />
@@ -1233,6 +1371,7 @@
             dedication for a better tomorrow.
           </p>
 
+          <!-- Social Links -->
           <div class="social-links">
             <a
               href="https://www.facebook.com/ServingHumanityWelfareOrganization/"
@@ -1274,49 +1413,79 @@
             >
               <i class="fab fa-whatsapp"></i>
             </a>
+            <a
+              href="https://www.tiktok.com/@servinghumanity_sh"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="TikTok"
+            >
+              <i class="fab fa-tiktok"></i>
+            </a>
           </div>
         </div>
+
+        <!-- ===============================
+           QUICK LINKS
+      ================================ -->
 
         <div class="footer-col">
           <h3>Quick Links</h3>
           <ul>
-            <li><a href="index.html"> Home </a></li>
-            <li><a href="pages/about/about.html"> About Us </a></li>
-            <li><a href="pages/contactUs/contact.html"> Contact Us</a></li>
-            <li><a href="pages/ourMission/mission.html"> Our Mission </a></li>
+            <li>
+              <a href="../../pages/mainPage/index.html"> Home </a>
+            </li>
+            <li>
+              <a href="../../pages/about/about.html"> About Us </a>
+            </li>
+            <li>
+              <a href="../../pages/contactUs/contact.html"> Contact Us </a>
+            </li>
+            <li>
+              <a href="../../pages/ourMission/mission.html"> Our Mission </a>
+            </li>
           </ul>
         </div>
+
+        <!-- ===============================
+           DONATION CATEGORIES
+      ================================ -->
 
         <div class="footer-col">
           <h3>Donation Categories</h3>
           <ul>
             <li>
-              <a href="projects/coreProjects/sponsorAChild/achild1.html"
-                >Sponsor a Child</a
-              >
+              <a href="../../projects/coreProjects/sponsorAChild/achild1.html">
+                Sponsor a Child
+              </a>
             </li>
             <li>
-              <a href="projects/coreProjects/rashanDrive/rashan.html"
-                >Rashan Drive</a
-              >
+              <a href="../../projects/coreProjects/rashanDrive/rashan.html">
+                Rashan Drive
+              </a>
             </li>
             <li>
-              <a href="projects/coreProjects/rozgarSetup/rozgar.html"
-                >Rozgar Setup</a
-              >
+              <a href="../../projects/coreProjects/rozgarSetup/rozgar.html">
+                Rozgar Setup
+              </a>
             </li>
             <li>
-              <a href="projects/coreProjects/khidmatMasjidMadaris/masjid.html"
-                >Khidmat Masjid-O-Madaris</a
+              <a
+                href="../../projects/coreProjects/khidmatMasjidMadaris/masjid.html"
               >
+                Khidmat Masjid-O-Madaris
+              </a>
             </li>
             <li>
-              <a href="projects/coreProjects/medicalAid/medical.html"
-                >Medical Aid</a
-              >
+              <a href="../../projects/coreProjects/medicalAid/medical.html">
+                Medical Aid
+              </a>
             </li>
           </ul>
         </div>
+
+        <!-- ===============================
+           CONTACT
+      ================================ -->
 
         <div class="footer-col">
           <h3>Connect Us</h3>
@@ -1335,6 +1504,7 @@
         </div>
       </div>
 
+      <!-- Footer Bottom -->
       <div class="footer-bottom">
         <p>
           © 2026 Serving Humanity Welfare Foundation (REGD.) | All Rights
@@ -1342,6 +1512,10 @@
         </p>
       </div>
     </footer>
+
+    <!-- =====================================================
+       WHATSAPP FLOATING BUTTON
+  ====================================================== -->
 
     <a
       href="https://whatsapp.com/channel/0029VaDDUwNKbYMFVqN9PN2q"
@@ -1353,9 +1527,13 @@
       <i class="fab fa-whatsapp"></i>
     </a>
 
-    <!-- <button class="back-to-top" id="back-to-top" aria-label="Back to top">
+    <button class="back-to-top" id="back-to-top" aria-label="Back to top">
       <i class="fa-solid fa-arrow-up"></i>
-    </button> -->
+    </button>
+
+    <!-- =====================================================
+       DONATE NOW POPUP  (same popup as the main page)
+  ====================================================== -->
 
     <div class="donation-modal" id="donation-modal" aria-hidden="true">
       <div class="donation-backdrop" data-donation-close></div>
@@ -1405,7 +1583,7 @@
           <article class="donation-method">
             <div class="bank-logo-wrap">
               <img
-                src="Images/Logos/mcbLogo.png"
+                src="../../Images/Logos/mcbLogo.png"
                 alt="MCB Bank"
                 class="mcb-logo"
               />
@@ -1465,7 +1643,7 @@
           <article class="donation-method">
             <div class="bank-logo-wrap">
               <img
-                src="Images/Logos/ublLogo.jpg"
+                src="../../Images/Logos/ublLogo.jpg"
                 alt="United Bank"
                 class="ubl-logo"
               />
@@ -1489,7 +1667,7 @@
                 <button
                   type="button"
                   class="copy-btn"
-                  data-copy="SERVING HUMANITY WELFARE FOUNDATION (only Zakat)"
+                  data-copy="SERVING HUMANITY WELFARE FOUNDATION"
                   aria-label="Copy account title"
                 >
                   <i class="fa-regular fa-copy"></i>
@@ -1557,6 +1735,10 @@
       <i class="fa-solid fa-circle-check"></i>
       <span>Copied</span>
     </div>
+
+    <!-- =====================================================
+       BE A SPONSOR POPUP
+  ====================================================== -->
 
     <div class="sponsor-modal" id="sponsorModal" aria-hidden="true">
       <div class="sponsor-modal-overlay"></div>
@@ -1958,6 +2140,10 @@
         </div>
       </div>
     </div>
+
+    <!-- =====================================================
+       JAVASCRIPT
+  ====================================================== -->
 
     <script src="zakat-config.js"></script>
     <script src="script.js"></script>

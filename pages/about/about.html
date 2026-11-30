@@ -4,41 +4,32 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#06477f" />
-
+    <meta
+      name="description"
+      content="Serving Humanity Welfare Foundation works to support communities through welfare, education, healthcare, and humanitarian initiatives."
+    />
     <title>About us | Serving Humanity Welfare Foundation - (REGD).</title>
-
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-
     <link
       href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@700;800&display=swap"
       rel="stylesheet"
     />
-
-    <link
-      href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap"
-      rel="stylesheet"
-    />
-
     <!-- Font Awesome -->
     <link
       rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
     />
-
     <!-- Page CSS -->
     <link rel="stylesheet" href="about.css" />
-
     <!-- Favicon -->
     <link rel="icon" href="../../Images/Logos/shLogo.png" type="image/x-icon" />
   </head>
-
   <body>
     <!-- =====================================================
-       HEADER (light)
-    ====================================================== -->
-
+       HEADER
+  ====================================================== -->
     <header id="header-container">
       <div class="header-content">
         <!-- Logo -->
@@ -52,46 +43,360 @@
           </a>
         </div>
 
-        <!-- Contact + Navigation Buttons -->
+        <!-- ZAKAT CALCULATOR + DONATE NOW + BE A SPONSOR -->
         <div class="contact-info">
-          <!-- Email -->
-          <!-- <a href="mailto:servinghumanitysh1@gmail.com">
-            <i class="fa-regular fa-envelope mailIcon"></i>
-            servinghumanitysh1@gmail.com
-          </a> -->
-
-          <!-- WhatsApp -->
-          <!-- <a
-            href="https://whatsapp.com/channel/0029VaDDUwNKbYMFVqN9PN2q"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <i class="fa-brands fa-whatsapp whatsappIcon"></i>
-            +92 334 3143073
-          </a> -->
-
-          <!-- Donate -->
+          <!-- DONATE NOW -->
           <a class="nav-donate" href="#donate">
             Donate Now
             <i class="fa-solid fa-hand-holding-heart donateIcon"></i>
           </a>
 
-          <!-- Sponsor -->
+          <!-- BE A SPONSOR -->
           <a class="nav-sponsor" href="#sponsor">
             Be a Sponsor
             <i class="fa-solid fa-hand-holding-hand sponsorIcon"></i>
           </a>
+
+          <!-- ZAKAT CALCULATOR -->
+          <button
+            type="button"
+            class="zakat-fab"
+            id="zakat-fab"
+            aria-haspopup="dialog"
+            aria-controls="zakat-panel"
+            aria-expanded="false"
+          >
+            <span class="zakat-fab-long">Zakat Calculator</span>
+            <span class="zakat-fab-short">Zakat</span>
+            <i class="fa-solid fa-calculator" aria-hidden="true"></i>
+          </button>
+
+          <div class="zakat-overlay" id="zakat-overlay" hidden>
+            <div class="zakat-backdrop" data-zakat-close></div>
+            <section
+              class="zakat-panel"
+              id="zakat-panel"
+              role="dialog"
+              aria-modal="true"
+              aria-labelledby="zakat-title"
+              tabindex="-1"
+              lang="en"
+              dir="ltr"
+            >
+              <header class="zakat-head">
+                <span class="zakat-head-icon" aria-hidden="true">
+                  <i class="fa-solid fa-hand-holding-dollar"></i>
+                </span>
+
+                <div class="zakat-head-text">
+                  <h2 id="zakat-title" data-i18n="title">Zakat Calculator</h2>
+                  <p data-i18n="subtitle">
+                    2.5% of your wealth, once it reaches the Nisab
+                  </p>
+                </div>
+
+                <button
+                  type="button"
+                  class="zakat-close"
+                  data-zakat-close
+                  aria-label="Close Zakat calculator"
+                  data-i18n-aria="closeAria"
+                >
+                  <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+                </button>
+              </header>
+
+              <div class="zakat-body">
+                <!-- English / Urdu -->
+                <div class="zakat-lang" dir="ltr">
+                  <div
+                    class="zakat-lang-inner"
+                    role="group"
+                    aria-label="Language / زبان"
+                  >
+                    <button
+                      type="button"
+                      class="zakat-lang-btn"
+                      data-zakat-lang="en"
+                      lang="en"
+                      aria-pressed="true"
+                    >
+                      English
+                    </button>
+                    <button
+                      type="button"
+                      class="zakat-lang-btn"
+                      data-zakat-lang="ur"
+                      lang="ur"
+                      aria-pressed="false"
+                    >
+                      اردو
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Quick / Detailed -->
+                <div
+                  class="zakat-tabs"
+                  role="tablist"
+                  aria-label="Calculator type"
+                  data-i18n-aria="tabsAria"
+                >
+                  <button
+                    type="button"
+                    role="tab"
+                    id="zakat-tab-simple"
+                    aria-selected="true"
+                    aria-controls="zakat-simple"
+                    data-zakat-mode="simple"
+                    data-i18n="tabSimple"
+                  >
+                    Quick
+                  </button>
+                  <button
+                    type="button"
+                    role="tab"
+                    id="zakat-tab-detail"
+                    aria-selected="false"
+                    aria-controls="zakat-detail"
+                    tabindex="-1"
+                    data-zakat-mode="detail"
+                    data-i18n="tabDetail"
+                  >
+                    Detailed
+                  </button>
+                </div>
+
+                <!-- QUICK: one total -->
+                <div
+                  id="zakat-simple"
+                  role="tabpanel"
+                  aria-labelledby="zakat-tab-simple"
+                >
+                  <div class="zakat-field">
+                    <label for="zakat-wealth" data-i18n="simpleLabel">
+                      Total zakatable wealth
+                    </label>
+                    <div class="zakat-input">
+                      <span>PKR</span>
+                      <input
+                        type="text"
+                        id="zakat-wealth"
+                        inputmode="numeric"
+                        autocomplete="off"
+                        placeholder="e.g. 500,000"
+                        data-i18n-placeholder="simplePlaceholder"
+                      />
+                    </div>
+                    <small data-i18n="simpleHint">
+                      Cash, bank savings, gold, silver, business goods and money
+                      owed to you, minus the debts you must pay now.
+                    </small>
+                  </div>
+                </div>
+
+                <!-- DETAILED: one box per kind of wealth -->
+                <div
+                  id="zakat-detail"
+                  role="tabpanel"
+                  aria-labelledby="zakat-tab-detail"
+                  hidden
+                >
+                  <div class="zakat-field">
+                    <label for="zakat-cash" data-i18n="cashLabel">
+                      Cash in hand and bank accounts
+                    </label>
+                    <div class="zakat-input">
+                      <span>PKR</span>
+                      <input
+                        type="text"
+                        id="zakat-cash"
+                        inputmode="numeric"
+                        autocomplete="off"
+                        placeholder="0"
+                      />
+                    </div>
+                  </div>
+
+                  <div class="zakat-field">
+                    <label for="zakat-gold" data-i18n="goldLabel">
+                      Gold you own (jewellery too)
+                    </label>
+                    <div class="zakat-input">
+                      <input
+                        type="text"
+                        id="zakat-gold"
+                        inputmode="decimal"
+                        autocomplete="off"
+                        placeholder="0"
+                      />
+                      <select
+                        id="zakat-gold-unit"
+                        aria-label="Gold weight unit"
+                        data-i18n-aria="goldUnitAria"
+                      >
+                        <option value="tola" data-i18n="unitTola">tola</option>
+                        <option value="gram" data-i18n="unitGram">gram</option>
+                      </select>
+                    </div>
+                    <small id="zakat-gold-hint"></small>
+                  </div>
+
+                  <div class="zakat-field">
+                    <label for="zakat-silver" data-i18n="silverLabel">
+                      Silver you own
+                    </label>
+                    <div class="zakat-input">
+                      <input
+                        type="text"
+                        id="zakat-silver"
+                        inputmode="decimal"
+                        autocomplete="off"
+                        placeholder="0"
+                      />
+                      <select
+                        id="zakat-silver-unit"
+                        aria-label="Silver weight unit"
+                        data-i18n-aria="silverUnitAria"
+                      >
+                        <option value="tola" data-i18n="unitTola">tola</option>
+                        <option value="gram" data-i18n="unitGram">gram</option>
+                      </select>
+                    </div>
+                    <small id="zakat-silver-hint"></small>
+                  </div>
+
+                  <div class="zakat-field">
+                    <label for="zakat-business" data-i18n="businessLabel">
+                      Business goods and investments
+                    </label>
+                    <div class="zakat-input">
+                      <span>PKR</span>
+                      <input
+                        type="text"
+                        id="zakat-business"
+                        inputmode="numeric"
+                        autocomplete="off"
+                        placeholder="0"
+                      />
+                    </div>
+                    <small data-i18n="businessHint">
+                      Stock for sale, shares, prize bonds, savings certificates.
+                    </small>
+                  </div>
+
+                  <div class="zakat-field">
+                    <label for="zakat-receivable" data-i18n="receivableLabel">
+                      Money owed to you
+                    </label>
+                    <div class="zakat-input">
+                      <span>PKR</span>
+                      <input
+                        type="text"
+                        id="zakat-receivable"
+                        inputmode="numeric"
+                        autocomplete="off"
+                        placeholder="0"
+                      />
+                    </div>
+                    <small data-i18n="receivableHint">
+                      Only what you expect to get back.
+                    </small>
+                  </div>
+
+                  <div class="zakat-field">
+                    <label for="zakat-debts" data-i18n="debtsLabel">
+                      Debts you must pay now
+                    </label>
+                    <div class="zakat-input">
+                      <span>PKR</span>
+                      <input
+                        type="text"
+                        id="zakat-debts"
+                        inputmode="numeric"
+                        autocomplete="off"
+                        placeholder="0"
+                      />
+                    </div>
+                    <small data-i18n="debtsHint">
+                      This amount is taken off your total.
+                    </small>
+                  </div>
+                </div>
+
+                <!-- RESULT -->
+                <div class="zakat-result-card" aria-live="polite">
+                  <span class="zakat-result-label" data-i18n="resultLabel">
+                    Your Zakat
+                  </span>
+                  <output
+                    class="zakat-result"
+                    id="zakat-result"
+                    for="zakat-wealth"
+                  >
+                    PKR 0
+                  </output>
+                  <p class="zakat-status" id="zakat-status">
+                    Enter your wealth to see your Zakat.
+                  </p>
+
+                  <dl class="zakat-breakdown" id="zakat-breakdown" hidden>
+                    <dt data-i18n="totalLabel">Your zakatable wealth</dt>
+                    <dd id="zakat-total">PKR 0</dd>
+                    <dt id="zakat-nisab-label">Nisab</dt>
+                    <dd id="zakat-nisab">PKR 0</dd>
+                  </dl>
+                </div>
+
+                <p class="zakat-note">
+                  <strong data-i18n="rememberLabel">Remember:</strong>
+                  <span data-i18n="rememberText">
+                    Zakat is due when your wealth has stayed at or above the
+                    Nisab for one full lunar year. If you are unsure, please ask
+                    a scholar.
+                  </span>
+                </p>
+                <p class="zakat-note" id="zakat-rates"></p>
+
+                <div class="zakat-actions">
+                  <button
+                    type="button"
+                    class="zakat-donate-btn"
+                    id="zakat-donate-btn"
+                    aria-disabled="true"
+                  >
+                    <i
+                      class="fa-solid fa-hand-holding-heart"
+                      aria-hidden="true"
+                    ></i>
+                    <span data-i18n="donate">Donate Zakat</span>
+                  </button>
+                  <button
+                    type="button"
+                    class="zakat-reset"
+                    id="zakat-reset"
+                    data-i18n="reset"
+                  >
+                    Reset
+                  </button>
+                </div>
+
+                <p class="zakat-privacy">
+                  <i class="fa-solid fa-lock" aria-hidden="true"></i>
+                  <span data-i18n="privacy">
+                    Your numbers stay in your browser. We never receive them.
+                  </span>
+                </p>
+              </div>
+            </section>
+          </div>
         </div>
       </div>
 
-      <!-- =====================================================
-         TYPING / PROJECT BAR
-    ====================================================== -->
-
+      <!-- TYPING / PROJECT BAR -->
       <div class="typing-content">
         <p class="typing-heading">
           <span class="static">You Can Donate</span>
-
           <span class="text"></span>
         </p>
 
@@ -109,12 +414,7 @@
         </button>
       </div>
 
-      <!-- =====================================================
-         MAIN MENU / NAV  (same menu as the main page)
-         Desktop: menu bar.  Phones and tablets: slide-in menu opened
-         by the lines button in the blue bar above.
-      ====================================================== -->
-
+      <!-- NAVBAR -->
       <section class="main-header">
         <div class="container-five">
           <nav class="main-nav" id="nav-links">
@@ -247,36 +547,41 @@
       </section>
     </header>
 
+    <!-- =====================================================
+    1) ABOUT HERO  -  DARK
+    ====================================================== -->
+    
     <main>
-      <!-- =====================================================
-         1) ABOUT HERO  -  DARK
-      ====================================================== -->
-
       <section id="about" class="about-hero">
         <div class="about-overlay"></div>
 
         <div class="about-inner">
-          <!-- <div class="back-home-wrap">
-            <a href="../../pages/mainPage/index.html" class="back-home-btn">
-              <i class="fa-solid fa-arrow-left"></i>
-              <span>Back to Home</span>
-            </a>
-          </div> -->
-
           <div class="about-content">
-            <p class="section-tag">ABOUT US</p>
+            <span class="section-label">
+              <i class="fa-solid fa-bullseye"></i>
+              ABOUT US
+            </span>
 
             <h1>
               Serving Humanity,
               <br />
-              <span class="spreadSmile"> Spreading Smiles. </span>
+              <span> Spreading Smiles. </span>
             </h1>
 
-            <p class="intro">
-              <strong>Serving Humanity Welfare Foundation (REGD.)</strong>
-              is driven by one simple belief: every act of kindness has the
-              power to make a meaningful difference in someone's life.
-            </p>
+            <div class="about-highlight">
+              <div class="strong-quote">
+                <i class="fa-solid fa-quote-left"></i>
+                <strong>
+                  Serving Humanity is not just an act of kindness; it is a
+                  commitment to making the world a better place for everyone.
+                </strong>
+              </div>
+              <p>
+                <strong>Serving Humanity Welfare Foundation (REGD.)</strong>
+                is driven by one simple belief: every act of kindness has the
+                power to make a meaningful difference in someone's life.
+              </p>
+            </div>
           </div>
         </div>
       </section>
@@ -403,14 +708,14 @@
       </section>
 
       <!-- =====================================================
-         4) PROJECTS SLIDER  -  LIGHT
+        PROJECTS SLIDER  -  LIGHT
       ====================================================== -->
 
       <section class="people-section" aria-label="Our projects">
         <div class="people-track" id="peopleTrack">
           <!-- ==============================
-         FIRST SET — 12 LOGOS
-    =============================== -->
+          FIRST SET — 12 LOGOS
+          =============================== -->
 
           <a href="../../projects/coreProjects/sponsorAChild/achild1.html">
             <div class="person">
@@ -514,9 +819,9 @@
           </a>
 
           <!-- ==============================
-         SECOND SET — DUPLICATE 12 LOGOS
-         FOR SEAMLESS INFINITE SLIDER
-    =============================== -->
+          SECOND SET — DUPLICATE 12 LOGOS
+          FOR SEAMLESS INFINITE SLIDER
+          =============================== -->
 
           <a
             tabindex="-1"
@@ -663,342 +968,8 @@
     </main>
 
     <!-- =====================================================
-       5) FOOTER  -  DARK
+      FOOTER  -  DARK
     ====================================================== -->
-
-    <!-- =====================================================
-       ZAKAT CALCULATOR
-       A small button (bottom-left). It opens a card (laptop) or a bottom
-       sheet (phone). English / اردو switch inside the card. The sone/chandi
-       rates for the Nisab live in zakat-config.js, the logic and the Urdu
-       words are in the page's script file (data-i18n = translation key).
-    ====================================================== -->
-
-    <button
-      type="button"
-      class="zakat-fab"
-      id="zakat-fab"
-      aria-haspopup="dialog"
-      aria-controls="zakat-panel"
-      aria-expanded="false"
-    >
-      <i class="fa-solid fa-calculator" aria-hidden="true"></i>
-      <span class="zakat-fab-long">Zakat Calculator</span>
-      <span class="zakat-fab-short">Zakat</span>
-    </button>
-
-    <div class="zakat-overlay" id="zakat-overlay" hidden>
-      <div class="zakat-backdrop" data-zakat-close></div>
-
-      <section
-        class="zakat-panel"
-        id="zakat-panel"
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby="zakat-title"
-        tabindex="-1"
-        lang="en"
-        dir="ltr"
-      >
-        <header class="zakat-head">
-          <span class="zakat-head-icon" aria-hidden="true">
-            <i class="fa-solid fa-hand-holding-dollar"></i>
-          </span>
-
-          <div class="zakat-head-text">
-            <h2 id="zakat-title" data-i18n="title">Zakat Calculator</h2>
-            <p data-i18n="subtitle">
-              2.5% of your wealth, once it reaches the Nisab
-            </p>
-          </div>
-
-          <button
-            type="button"
-            class="zakat-close"
-            data-zakat-close
-            aria-label="Close Zakat calculator"
-            data-i18n-aria="closeAria"
-          >
-            <i class="fa-solid fa-xmark" aria-hidden="true"></i>
-          </button>
-        </header>
-
-        <div class="zakat-body">
-          <!-- English / Urdu -->
-          <div class="zakat-lang" dir="ltr">
-            <div
-              class="zakat-lang-inner"
-              role="group"
-              aria-label="Language / زبان"
-            >
-              <button
-                type="button"
-                class="zakat-lang-btn"
-                data-zakat-lang="en"
-                lang="en"
-                aria-pressed="true"
-              >
-                English
-              </button>
-              <button
-                type="button"
-                class="zakat-lang-btn"
-                data-zakat-lang="ur"
-                lang="ur"
-                aria-pressed="false"
-              >
-                اردو
-              </button>
-            </div>
-          </div>
-
-          <!-- Quick / Detailed -->
-          <div
-            class="zakat-tabs"
-            role="tablist"
-            aria-label="Calculator type"
-            data-i18n-aria="tabsAria"
-          >
-            <button
-              type="button"
-              role="tab"
-              id="zakat-tab-simple"
-              aria-selected="true"
-              aria-controls="zakat-simple"
-              data-zakat-mode="simple"
-              data-i18n="tabSimple"
-            >
-              Quick
-            </button>
-            <button
-              type="button"
-              role="tab"
-              id="zakat-tab-detail"
-              aria-selected="false"
-              aria-controls="zakat-detail"
-              tabindex="-1"
-              data-zakat-mode="detail"
-              data-i18n="tabDetail"
-            >
-              Detailed
-            </button>
-          </div>
-
-          <!-- QUICK: one total -->
-          <div
-            id="zakat-simple"
-            role="tabpanel"
-            aria-labelledby="zakat-tab-simple"
-          >
-            <div class="zakat-field">
-              <label for="zakat-wealth" data-i18n="simpleLabel">
-                Total zakatable wealth
-              </label>
-              <div class="zakat-input">
-                <span>PKR</span>
-                <input
-                  type="text"
-                  id="zakat-wealth"
-                  inputmode="numeric"
-                  autocomplete="off"
-                  placeholder="e.g. 500,000"
-                  data-i18n-placeholder="simplePlaceholder"
-                />
-              </div>
-              <small data-i18n="simpleHint">
-                Cash, bank savings, gold, silver, business goods and money owed
-                to you, minus the debts you must pay now.
-              </small>
-            </div>
-          </div>
-
-          <!-- DETAILED: one box per kind of wealth -->
-          <div
-            id="zakat-detail"
-            role="tabpanel"
-            aria-labelledby="zakat-tab-detail"
-            hidden
-          >
-            <div class="zakat-field">
-              <label for="zakat-cash" data-i18n="cashLabel">
-                Cash in hand and bank accounts
-              </label>
-              <div class="zakat-input">
-                <span>PKR</span>
-                <input
-                  type="text"
-                  id="zakat-cash"
-                  inputmode="numeric"
-                  autocomplete="off"
-                  placeholder="0"
-                />
-              </div>
-            </div>
-
-            <div class="zakat-field">
-              <label for="zakat-gold" data-i18n="goldLabel">
-                Gold you own (jewellery too)
-              </label>
-              <div class="zakat-input">
-                <input
-                  type="text"
-                  id="zakat-gold"
-                  inputmode="decimal"
-                  autocomplete="off"
-                  placeholder="0"
-                />
-                <select
-                  id="zakat-gold-unit"
-                  aria-label="Gold weight unit"
-                  data-i18n-aria="goldUnitAria"
-                >
-                  <option value="tola" data-i18n="unitTola">tola</option>
-                  <option value="gram" data-i18n="unitGram">gram</option>
-                </select>
-              </div>
-              <small id="zakat-gold-hint"></small>
-            </div>
-
-            <div class="zakat-field">
-              <label for="zakat-silver" data-i18n="silverLabel">
-                Silver you own
-              </label>
-              <div class="zakat-input">
-                <input
-                  type="text"
-                  id="zakat-silver"
-                  inputmode="decimal"
-                  autocomplete="off"
-                  placeholder="0"
-                />
-                <select
-                  id="zakat-silver-unit"
-                  aria-label="Silver weight unit"
-                  data-i18n-aria="silverUnitAria"
-                >
-                  <option value="tola" data-i18n="unitTola">tola</option>
-                  <option value="gram" data-i18n="unitGram">gram</option>
-                </select>
-              </div>
-              <small id="zakat-silver-hint"></small>
-            </div>
-
-            <div class="zakat-field">
-              <label for="zakat-business" data-i18n="businessLabel">
-                Business goods and investments
-              </label>
-              <div class="zakat-input">
-                <span>PKR</span>
-                <input
-                  type="text"
-                  id="zakat-business"
-                  inputmode="numeric"
-                  autocomplete="off"
-                  placeholder="0"
-                />
-              </div>
-              <small data-i18n="businessHint">
-                Stock for sale, shares, prize bonds, savings certificates.
-              </small>
-            </div>
-
-            <div class="zakat-field">
-              <label for="zakat-receivable" data-i18n="receivableLabel">
-                Money owed to you
-              </label>
-              <div class="zakat-input">
-                <span>PKR</span>
-                <input
-                  type="text"
-                  id="zakat-receivable"
-                  inputmode="numeric"
-                  autocomplete="off"
-                  placeholder="0"
-                />
-              </div>
-              <small data-i18n="receivableHint">
-                Only what you expect to get back.
-              </small>
-            </div>
-
-            <div class="zakat-field">
-              <label for="zakat-debts" data-i18n="debtsLabel">
-                Debts you must pay now
-              </label>
-              <div class="zakat-input">
-                <span>PKR</span>
-                <input
-                  type="text"
-                  id="zakat-debts"
-                  inputmode="numeric"
-                  autocomplete="off"
-                  placeholder="0"
-                />
-              </div>
-              <small data-i18n="debtsHint">
-                This amount is taken off your total.
-              </small>
-            </div>
-          </div>
-
-          <!-- RESULT -->
-          <div class="zakat-result-card" aria-live="polite">
-            <span class="zakat-result-label" data-i18n="resultLabel">
-              Your Zakat
-            </span>
-            <output class="zakat-result" id="zakat-result" for="zakat-wealth">
-              PKR 0
-            </output>
-            <p class="zakat-status" id="zakat-status">
-              Enter your wealth to see your Zakat.
-            </p>
-
-            <dl class="zakat-breakdown" id="zakat-breakdown" hidden>
-              <dt data-i18n="totalLabel">Your zakatable wealth</dt>
-              <dd id="zakat-total">PKR 0</dd>
-              <dt id="zakat-nisab-label">Nisab</dt>
-              <dd id="zakat-nisab">PKR 0</dd>
-            </dl>
-          </div>
-
-          <p class="zakat-note">
-            <strong data-i18n="rememberLabel">Remember:</strong>
-            <span data-i18n="rememberText">
-              Zakat is due when your wealth has stayed at or above the Nisab for
-              one full lunar year. If you are unsure, please ask a scholar.
-            </span>
-          </p>
-          <p class="zakat-note" id="zakat-rates"></p>
-
-          <div class="zakat-actions">
-            <button
-              type="button"
-              class="zakat-donate-btn"
-              id="zakat-donate-btn"
-              aria-disabled="true"
-            >
-              <i class="fa-solid fa-hand-holding-heart" aria-hidden="true"></i>
-              <span data-i18n="donate">Donate Zakat</span>
-            </button>
-            <button
-              type="button"
-              class="zakat-reset"
-              id="zakat-reset"
-              data-i18n="reset"
-            >
-              Reset
-            </button>
-          </div>
-
-          <p class="zakat-privacy">
-            <i class="fa-solid fa-lock" aria-hidden="true"></i>
-            <span data-i18n="privacy">
-              Your numbers stay in your browser. We never receive them.
-            </span>
-          </p>
-        </div>
-      </section>
-    </div>
 
     <footer class="footer">
       <div class="footer-container">
@@ -1016,7 +987,6 @@
               />
             </a>
           </div>
-
           <p>
             We are committed to serving humanity with love, compassion, and
             dedication for a better tomorrow.
@@ -1032,7 +1002,6 @@
             >
               <i class="fab fa-facebook-f"></i>
             </a>
-
             <a
               href="https://www.instagram.com/servinghumanity_sh/"
               target="_blank"
@@ -1041,7 +1010,6 @@
             >
               <i class="fab fa-instagram"></i>
             </a>
-
             <a
               href="https://www.youtube.com/@ServingHumanitysh"
               target="_blank"
@@ -1050,7 +1018,6 @@
             >
               <i class="fab fa-youtube"></i>
             </a>
-
             <a
               href="https://www.linkedin.com/in/serving-humanity-welfare-foundation-regd-450979298"
               target="_blank"
@@ -1059,7 +1026,6 @@
             >
               <i class="fab fa-linkedin-in"></i>
             </a>
-
             <a
               href="https://whatsapp.com/channel/0029VaDDUwNKbYMFVqN9PN2q"
               target="_blank"
@@ -1067,6 +1033,14 @@
               aria-label="WhatsApp"
             >
               <i class="fab fa-whatsapp"></i>
+            </a>
+            <a
+              href="https://www.tiktok.com/@servinghumanity_sh"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="TikTok"
+            >
+              <i class="fab fa-tiktok"></i>
             </a>
           </div>
         </div>
@@ -1077,20 +1051,16 @@
 
         <div class="footer-col">
           <h3>Quick Links</h3>
-
           <ul>
             <li>
               <a href="../../pages/mainPage/index.html"> Home </a>
             </li>
-
             <li>
               <a href="../../pages/about/about.html"> About Us </a>
             </li>
-
             <li>
               <a href="../../pages/contactUs/contact.html"> Contact Us </a>
             </li>
-
             <li>
               <a href="../../pages/ourMission/mission.html"> Our Mission </a>
             </li>
@@ -1103,26 +1073,22 @@
 
         <div class="footer-col">
           <h3>Donation Categories</h3>
-
           <ul>
             <li>
               <a href="../../projects/coreProjects/sponsorAChild/achild1.html">
                 Sponsor a Child
               </a>
             </li>
-
             <li>
               <a href="../../projects/coreProjects/rashanDrive/rashan.html">
                 Rashan Drive
               </a>
             </li>
-
             <li>
               <a href="../../projects/coreProjects/rozgarSetup/rozgar.html">
                 Rozgar Setup
               </a>
             </li>
-
             <li>
               <a
                 href="../../projects/coreProjects/khidmatMasjidMadaris/masjid.html"
@@ -1130,7 +1096,6 @@
                 Khidmat Masjid-O-Madaris
               </a>
             </li>
-
             <li>
               <a href="../../projects/coreProjects/medicalAid/medical.html">
                 Medical Aid
@@ -1145,17 +1110,14 @@
 
         <div class="footer-col">
           <h3>Connect Us</h3>
-
           <p>
             <i class="fas fa-map-marker-alt"></i>
             1-E 5/9 Nazimabad No.1, Karachi, Sindh, Pakistan.
           </p>
-
           <p>
             <i class="fas fa-phone-alt"></i>
             +92 334 3143073
           </p>
-
           <p>
             <i class="fas fa-envelope"></i>
             servinghumanitysh1@gmail.com
@@ -1164,7 +1126,6 @@
       </div>
 
       <!-- Footer Bottom -->
-
       <div class="footer-bottom">
         <p>
           © 2026 Serving Humanity Welfare Foundation (REGD.) | All Rights
@@ -1187,9 +1148,13 @@
       <i class="fab fa-whatsapp"></i>
     </a>
 
+    <!-- <button class="back-to-top" id="back-to-top" aria-label="Back to top">
+      <i class="fa-solid fa-arrow-up"></i>
+    </button> -->
+
     <!-- =====================================================
        DONATE NOW POPUP  (same popup as the main page)
-    ====================================================== -->
+  ====================================================== -->
 
     <div class="donation-modal" id="donation-modal" aria-hidden="true">
       <div class="donation-backdrop" data-donation-close></div>
@@ -1393,8 +1358,8 @@
     </div>
 
     <!-- =====================================================
-       BE A SPONSOR POPUP  (same popup + form as the main page)
-    ====================================================== -->
+       BE A SPONSOR POPUP
+  ====================================================== -->
 
     <div class="sponsor-modal" id="sponsorModal" aria-hidden="true">
       <div class="sponsor-modal-overlay"></div>
@@ -1799,7 +1764,7 @@
 
     <!-- =====================================================
        JAVASCRIPT
-    ====================================================== -->
+  ====================================================== -->
 
     <script src="../../zakat-config.js"></script>
     <script src="about.js"></script>

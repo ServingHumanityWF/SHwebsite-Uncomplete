@@ -1,508 +1,21 @@
-/* =========================================================
+ /* =========================================================
    ABOUT PAGE SCRIPT
    Serving Humanity Welfare Foundation
 
-   0. Team members list  <-- yahan se team add / edit hoti hai
-   1. Typing animation (header bar)
-   2. Footer scroll animation
-   3. Team carousel (cards khud ban jate hain)
-   4. Donate Now popup + copy buttons
-   5. Be a Sponsor popup + partnership form
-   6. Project pages lock
-   7. Main menu / nav (slide-in menu on phones and tablets)
-   8. Zakat calculator (floating bar at the bottom)
+   0. Donate Now Popup (17 to 165)
+   1. Be a Sponsor Popup (167 to 395)
+   2. Zakat calculator Popup (397 to 1194)
+   3. Typing Animation Bar (1196 to 1248)
+   4. Main Menu Navbar (1250 to 1322)
+   5. Team Members List (1324 to 1538)
+   6. Team Carousel (1540 to 1710)
+   7. Footer Scroll Animation (1712 to 1744)
+   8. Project Pages Lock (1746 to 1854)
+   9. All Functions Call (1856 to 1870)
 ========================================================= */
 
 /* =========================================================
-   0. TEAM MEMBERS
-   ---------------------------------------------------------
-   Team ka poora section is list se banta hai.
-
-   NAYA MEMBER ADD KARNE KE LIYE: neeche kisi bhi line ki tarah
-   ek nayi line copy karke list mein paste karein:
-
-     { name: "Naam", role: "Designation", image: "photo.png" },
-
-   - name   : member ka naam
-   - role   : designation
-   - image  : photo ki file ka naam (Images folder mein rakhein).
-              Poora path bhi de sakte hain, jaise "../../Images/team/ali.jpg"
-              ya "https://..." link.
-              Photo na mile ya image khali ho to naam ke pehle huroof
-              wala card dikhta hai.
-
-   Member HATANE ke liye us ki line delete kar dein.
-   Cards, dots aur arrows apne aap theek ho jate hain.
-   List ki tarteeb hi cards ki tarteeb hai.
-========================================================= */
-
-// Jis folder mein team ki photos hain (page ke hisaab se)
-const TEAM_IMAGE_FOLDER = "../../Images/Team/";
-
-const TEAM_MEMBERS = [
-  {
-    name: "Aseef Uddin",
-    role: "President",
-    image: "Aseef Uddin- President.png",
-  },
-  {
-    name: "Neha Naeem",
-    role: "Vice President",
-    image: "Neha Naeem- Vice President.png",
-  },
-  {
-    name: "M.Owaiz Khan",
-    role: "General Secretary",
-    image: "M.Owaiz Khan- General Secretary.png",
-  },
-  {
-    name: "Syeda Asbah Mumtaz",
-    role: "Managing Director",
-    image: "Syeda Asbah Mumtaz- Managing Director.png",
-  },
-  {
-    name: "M.Sheraz Khan",
-    role: "Finance Secretary",
-    image: "M.Sheraz Khan- Finance Secretary.png",
-  },
-  {
-    name: "Sheeza Fatima",
-    role: "Finance Manager",
-    image: "Sheeza Fatima- Finance Manager.png",
-  },
-  {
-    name: "Sameer Siddiqui",
-    role: "Joint Secretary",
-    image: "Sameer Siddiqui- Joint Secretary.png",
-  },
-  {
-    name: "Firza Fatima",
-    role: "Core Member",
-    image: "Firza Fatima- Core Member.png",
-  },
-  {
-    name: "M.Mudassir",
-    role: "Core Member",
-    image: "M.Mudassir- Core Member.png",
-  },
-  {
-    name: "Mahira Arif",
-    role: "SMM & Content Writer",
-    image: "Mahira Arif- SMM & Content Writer.png",
-  },
-  {
-    name: "Muhammad Hammad",
-    role: "CSR Officer",
-    image: "Hammad- CSR Officer.png",
-  },
-  {
-    name: "Usman Khan",
-    role: "Marketing Executive",
-    image: "Usman Khan- Marketing Executive.png",
-  },
-  {
-    name: "Shayan Imran",
-    role: "Content Creator",
-    image: "Shayan Imran- Content Creator.png",
-  },
-  {
-    name: "Hashir Malik",
-    role: "Graphic Designer",
-    image: "Hashir Malik- Graphic Designer.png",
-  },
-  {
-    name: "Mishal Sabir",
-    role: "Animator",
-    image: "Mishal Sabir- Animator.png",
-  },
-  {
-    name: "Muhammad Ali",
-    role: "Video Editor",
-    image: "Muhammad Ali- Video Editor.png",
-  }
-];
-
-function resolveTeamImage(path) {
-  const value = (path || "").trim();
-  if (!value) return "";
-  // full link or already a path -> use as is, otherwise add the folder
-  if (/^(https?:)?\/\//i.test(value) || /^\.{0,2}\//.test(value)) return value;
-  return TEAM_IMAGE_FOLDER + value;
-}
-
-function getInitials(name) {
-  return name
-    .split(/\s+/)
-    .filter(Boolean)
-    .slice(0, 2)
-    .map(function (word) {
-      return word.charAt(0).toUpperCase();
-    })
-    .join("");
-}
-
-function createTeamCard(member) {
-  const card = document.createElement("div");
-  card.className = "sh-team-card";
-
-  function showInitials() {
-    if (card.querySelector(".sh-team-card-fallback")) return;
-
-    const fallback = document.createElement("div");
-    fallback.className = "sh-team-card-fallback";
-    fallback.setAttribute("aria-hidden", "true");
-    fallback.textContent = getInitials(member.name);
-    card.insertBefore(fallback, card.firstChild);
-  }
-
-  const src = resolveTeamImage(member.image);
-
-  if (src) {
-    const img = document.createElement("img");
-    img.alt = member.name;
-    img.decoding = "async";
-    img.addEventListener("error", function () {
-      img.remove();
-      showInitials();
-    });
-    img.src = src;
-    card.appendChild(img);
-  } else {
-    showInitials();
-  }
-
-  const overlay = document.createElement("div");
-  overlay.className = "sh-team-card-overlay";
-  card.appendChild(overlay);
-
-  const info = document.createElement("div");
-  info.className = "sh-team-card-info";
-
-  const nameEl = document.createElement("h3");
-  nameEl.textContent = member.name;
-
-  const roleEl = document.createElement("span");
-  roleEl.textContent = member.role || "";
-
-  info.appendChild(nameEl);
-  info.appendChild(roleEl);
-  card.appendChild(info);
-
-  return card;
-}
-
-function renderTeam() {
-  const section = document.getElementById("our-team");
-  const stage = document.getElementById("sh-team-stage");
-  if (!section || !stage) return;
-
-  // only members that have a name
-  const members = TEAM_MEMBERS.filter(function (member) {
-    return member && typeof member.name === "string" && member.name.trim();
-  }).map(function (member) {
-    return {
-      name: member.name.trim(),
-      role: (member.role || "").trim(),
-      image: member.image,
-    };
-  });
-
-  stage.textContent = "";
-
-  // empty list: hide the whole section
-  if (!members.length) {
-    section.hidden = true;
-    return;
-  }
-
-  section.hidden = false;
-  members.forEach(function (member) {
-    stage.appendChild(createTeamCard(member));
-  });
-
-  // a single member does not need arrows or dots
-  if (members.length < 2) {
-    ["sh-team-prev", "sh-team-next", "sh-team-dots"].forEach(function (id) {
-      const el = document.getElementById(id);
-      if (el) el.style.display = "none";
-    });
-  }
-}
-
-document.addEventListener("DOMContentLoaded", function () {
-  renderTeam();
-  initTyping();
-  initFooterAnimation();
-  initTeamCarousel();
-  initDonationPopup();
-  initSponsorPopup();
-  initSponsorForm();
-  initNav();
-  initZakatCalculator();
-});
-
-/* =========================================================
-   1. TYPING ANIMATION
-========================================================= */
-
-function initTyping() {
-  const textElement = document.querySelector(".text");
-  if (!textElement) return;
-
-  const words = [
-    "Sponsor a Child",
-    "Rashan Drive",
-    "Rozgar Setup",
-    "Medical Aid",
-    "Khidmat Masjid-O-Madaris",
-    "Clothing Drive",
-    "Dawat-e-Iftaar",
-    "Beat the Heat",
-    "Waqf Qurbani",
-    "Plantation Drive",
-    "Corporate Social Responsibility",
-    "Flood Relief Drive",
-  ];
-
-  let wordIndex = 0;
-  let charIndex = 0;
-  let isDeleting = false;
-
-  function typeEffect() {
-    const currentWord = words[wordIndex];
-
-    charIndex += isDeleting ? -1 : 1;
-
-    textElement.innerHTML =
-      currentWord.substring(0, charIndex) + '<span class="cursor"></span>';
-
-    let speed = isDeleting ? 70 : 120;
-
-    if (!isDeleting && charIndex === currentWord.length) {
-      speed = 1000;
-      isDeleting = true;
-    }
-
-    if (isDeleting && charIndex === 0) {
-      isDeleting = false;
-      wordIndex = (wordIndex + 1) % words.length;
-      speed = 300;
-    }
-
-    setTimeout(typeEffect, speed);
-  }
-
-  typeEffect();
-}
-
-/* =========================================================
-   2. FOOTER SCROLL ANIMATION
-========================================================= */
-
-function initFooterAnimation() {
-  const animatedElements = document.querySelectorAll(
-    ".footer .footer-col, .footer .footer-bottom p",
-  );
-
-  // Very old browsers: just show everything
-  if (!("IntersectionObserver" in window)) {
-    animatedElements.forEach(function (element) {
-      element.classList.add("animate");
-    });
-    return;
-  }
-
-  const observer = new IntersectionObserver(
-    function (entries, obs) {
-      entries.forEach(function (entry) {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("animate");
-          obs.unobserve(entry.target);
-        }
-      });
-    },
-    { threshold: 0.15 },
-  );
-
-  animatedElements.forEach(function (element) {
-    observer.observe(element);
-  });
-}
-
-/* =========================================================
-   3. TEAM CAROUSEL
-========================================================= */
-
-function initTeamCarousel() {
-  const stage = document.getElementById("sh-team-stage");
-  const cards = Array.from(document.querySelectorAll(".sh-team-card"));
-  const prevBtn = document.getElementById("sh-team-prev");
-  const nextBtn = document.getElementById("sh-team-next");
-  const dotsContainer = document.getElementById("sh-team-dots");
-  const activeName = document.getElementById("sh-team-active-name");
-  const activeRole = document.getElementById("sh-team-active-role");
-
-  if (!stage || !cards.length || !prevBtn || !nextBtn || !dotsContainer) {
-    return;
-  }
-
-  const reduceMotion = window.matchMedia(
-    "(prefers-reduced-motion: reduce)",
-  ).matches;
-
-  let currentIndex = 0;
-  let isAnimating = false;
-  let autoPlay;
-
-  /* ---------- dots ---------- */
-
-  cards.forEach(function (_, index) {
-    const dot = document.createElement("button");
-    dot.type = "button";
-    dot.className = "sh-team-dot";
-    dot.setAttribute("aria-label", "Show team member " + (index + 1));
-    dot.addEventListener("click", function () {
-      goTo(index);
-    });
-    dotsContainer.appendChild(dot);
-  });
-
-  const dots = Array.from(dotsContainer.querySelectorAll(".sh-team-dot"));
-
-  /* ---------- position of a card relative to the active one
-     -2 / -1 / 0 / +1 / +2 ---------- */
-
-  function getRelativePosition(index) {
-    let difference = index - currentIndex;
-    const total = cards.length;
-
-    if (difference > total / 2) difference -= total;
-    if (difference < -total / 2) difference += total;
-
-    return difference;
-  }
-
-  function renderCards() {
-    cards.forEach(function (card, index) {
-      const position = getRelativePosition(index);
-
-      card.classList.remove(
-        "sh-center",
-        "sh-left",
-        "sh-right",
-        "sh-left-two",
-        "sh-right-two",
-        "sh-hidden",
-      );
-
-      if (position === 0) card.classList.add("sh-center");
-      else if (position === -1) card.classList.add("sh-left");
-      else if (position === 1) card.classList.add("sh-right");
-      else if (position === -2) card.classList.add("sh-left-two");
-      else if (position === 2) card.classList.add("sh-right-two");
-      else card.classList.add("sh-hidden");
-    });
-
-    const activeCard = cards[currentIndex];
-
-    if (activeCard) {
-      const heading = activeCard.querySelector(".sh-team-card-info h3");
-      const role = activeCard.querySelector(".sh-team-card-info span");
-
-      if (heading && activeName) {
-        activeName.textContent = heading.textContent.trim();
-      }
-      if (role && activeRole) {
-        activeRole.textContent = role.textContent.trim();
-      }
-    }
-
-    dots.forEach(function (dot, index) {
-      dot.classList.toggle("active", index === currentIndex);
-    });
-  }
-
-  function goTo(index) {
-    if (isAnimating || cards.length < 2) return;
-
-    isAnimating = true;
-    currentIndex = (index + cards.length) % cards.length;
-    renderCards();
-
-    setTimeout(function () {
-      isAnimating = false;
-    }, 650);
-
-    restartAutoPlay();
-  }
-
-  prevBtn.addEventListener("click", function () {
-    goTo(currentIndex - 1);
-  });
-
-  nextBtn.addEventListener("click", function () {
-    goTo(currentIndex + 1);
-  });
-
-  /* ---------- keyboard (only while the section is on screen) ---------- */
-
-  document.addEventListener("keydown", function (event) {
-    const teamSection = document.getElementById("our-team");
-    if (!teamSection) return;
-
-    const rect = teamSection.getBoundingClientRect();
-    const isVisible = rect.top < window.innerHeight && rect.bottom > 0;
-    if (!isVisible) return;
-
-    if (event.key === "ArrowLeft") goTo(currentIndex - 1);
-    if (event.key === "ArrowRight") goTo(currentIndex + 1);
-  });
-
-  /* ---------- autoplay (off for people who asked for less motion) ---------- */
-
-  function startAutoPlay() {
-    if (cards.length < 2 || reduceMotion) return;
-
-    autoPlay = setInterval(function () {
-      goTo(currentIndex + 1);
-    }, 5000);
-  }
-
-  function restartAutoPlay() {
-    clearInterval(autoPlay);
-    startAutoPlay();
-  }
-
-  /* ---------- touch swipe ---------- */
-
-  let touchStartX = 0;
-
-  stage.addEventListener(
-    "touchstart",
-    function (event) {
-      touchStartX = event.changedTouches[0].screenX;
-    },
-    { passive: true },
-  );
-
-  stage.addEventListener(
-    "touchend",
-    function (event) {
-      const distance = event.changedTouches[0].screenX - touchStartX;
-
-      if (Math.abs(distance) < 45) return;
-
-      goTo(distance < 0 ? currentIndex + 1 : currentIndex - 1);
-    },
-    { passive: true },
-  );
-
-  renderCards();
-  startAutoPlay();
-}
-
-/* =========================================================
-   4. DONATE POPUP + COPY BUTTONS
+   0. DONATE POPUP + COPY BUTTONS
 ========================================================= */
 
 function initDonationPopup() {
@@ -652,7 +165,7 @@ function initDonationPopup() {
 }
 
 /* =========================================================
-   5. BE A SPONSOR POPUP + PARTNERSHIP FORM
+   1. BE A SPONSOR POPUP + PARTNERSHIP FORM
    Same behaviour as the main page.
 
    SPONSOR_FORM_ENDPOINT: optional. If you have a server or form service
@@ -881,192 +394,8 @@ function initSponsorForm() {
   });
 }
 
-/* ==========================================================================
-   6. PROJECT PAGES LOCK
-   --------------------------------------------------------------------------
-   Same lock as the main page. While Core / Seasonal project pages are being
-   worked on, their links show an "Under Maintenance" popup instead of opening.
-
-   To open the pages again, change the line below to  false.
-   (The main page has its own switch in script.js.)
-   ========================================================================== */
-
-const PROJECTS_LOCKED = true;
-
-(function () {
-  if (!PROJECTS_LOCKED) return;
-
-  const LOCKED_PATHS = ["projects/coreProjects/", "projects/seasonalProjects/"];
-
-  function isLockedLink(anchor) {
-    if (!anchor) return false;
-    const href = (anchor.getAttribute("href") || "").replace(/\\/g, "/");
-    return LOCKED_PATHS.some(function (path) {
-      return href.indexOf(path) !== -1;
-    });
-  }
-
-  function buildModal() {
-    const modal = document.createElement("div");
-    modal.className = "lock-modal";
-    modal.id = "lock-modal";
-    modal.setAttribute("aria-hidden", "true");
-    modal.innerHTML =
-      '<div class="lock-backdrop" data-lock-close></div>' +
-      '<div class="lock-dialog" role="dialog" aria-modal="true" aria-labelledby="lock-title">' +
-      '<button type="button" class="lock-close" data-lock-close aria-label="Close">' +
-      '<i class="fa-solid fa-xmark"></i></button>' +
-      '<div class="lock-icon"><i class="fa-solid fa-lock"></i></div>' +
-      '<span class="lock-eyebrow">UNDER MAINTENANCE</span>' +
-      '<h2 id="lock-title">Page Temporarily <span>Locked</span></h2>' +
-      "<p>We are currently working on our project pages to bring you a better " +
-      "experience. This page will be available again very soon.</p>" +
-      '<button type="button" class="lock-ok" data-lock-close>Got it</button>' +
-      "</div>";
-    document.body.appendChild(modal);
-    return modal;
-  }
-
-  let modal = null;
-
-  function openLockModal() {
-    if (!modal) modal = buildModal();
-
-    // close the slide-in menu (if it is open) so it is not left behind the popup
-    const navMenu = document.getElementById("nav-links");
-    const navButton = document.getElementById("menu-toggle");
-    if (navMenu) navMenu.classList.remove("active");
-    if (navButton) navButton.setAttribute("aria-expanded", "false");
-
-    requestAnimationFrame(function () {
-      modal.classList.add("is-open");
-      modal.setAttribute("aria-hidden", "false");
-    });
-    document.body.style.overflow = "hidden";
-  }
-
-  function closeLockModal() {
-    if (!modal) return;
-    modal.classList.remove("is-open");
-    modal.setAttribute("aria-hidden", "true");
-    document.body.style.overflow = "";
-  }
-
-  // Capture phase: runs before every other click handler
-  document.addEventListener(
-    "click",
-    function (event) {
-      const anchor = event.target.closest && event.target.closest("a");
-
-      if (anchor && isLockedLink(anchor)) {
-        event.preventDefault();
-        event.stopImmediatePropagation();
-        openLockModal();
-        return;
-      }
-
-      if (event.target.closest && event.target.closest("[data-lock-close]")) {
-        closeLockModal();
-      }
-    },
-    true,
-  );
-
-  // Middle-click (open in new tab) is blocked too
-  document.addEventListener(
-    "auxclick",
-    function (event) {
-      const anchor = event.target.closest && event.target.closest("a");
-      if (anchor && isLockedLink(anchor)) {
-        event.preventDefault();
-        event.stopImmediatePropagation();
-        openLockModal();
-      }
-    },
-    true,
-  );
-
-  document.addEventListener("keydown", function (event) {
-    if (event.key === "Escape") closeLockModal();
-  });
-})();
-
 /* =========================================================
-   7. MAIN MENU / NAV
-   Same code as the main page: lines button opens the slide-in menu
-   (phones and tablets), X closes it, Projects opens its dropdown.
-========================================================= */
-
-function initNav() {
-  const menuToggle = document.getElementById("menu-toggle");
-  const closeBtn = document.getElementById("close-btn");
-  const nav = document.getElementById("nav-links");
-
-  if (!menuToggle || !closeBtn || !nav) return;
-
-  menuToggle.addEventListener("click", () => {
-    nav.classList.add("active");
-
-    menuToggle.setAttribute("aria-expanded", "true");
-  });
-
-  closeBtn.addEventListener("click", () => {
-    nav.classList.remove("active");
-
-    menuToggle.setAttribute("aria-expanded", "false");
-  });
-
-  const dropdowns = document.querySelectorAll(".nav-dropdown");
-
-  dropdowns.forEach((dropdown) => {
-    const button = dropdown.querySelector(".dropdown-toggle, .projects-toggle");
-    if (!button) return;
-
-    button.addEventListener("click", (event) => {
-      event.preventDefault();
-      event.stopPropagation();
-      dropdowns.forEach((otherDropdown) => {
-        if (otherDropdown !== dropdown) {
-          otherDropdown.classList.remove("open");
-
-          const otherButton = otherDropdown.querySelector(
-            ".dropdown-toggle, .projects-toggle",
-          );
-          otherButton?.setAttribute("aria-expanded", "false");
-        }
-      });
-      const isOpen = dropdown.classList.toggle("open");
-
-      button.setAttribute("aria-expanded", isOpen ? "true" : "false");
-    });
-  });
-
-  document.addEventListener("click", () => {
-    dropdowns.forEach((dropdown) => {
-      dropdown.classList.remove("open");
-
-      const button = dropdown.querySelector(
-        ".dropdown-toggle, .projects-toggle",
-      );
-      button?.setAttribute("aria-expanded", "false");
-    });
-  });
-
-  document
-    .querySelectorAll(
-      ".projects-menu a, .nav-link:not(.projects-toggle), .nav-donate, .nav-sponsor",
-    )
-    .forEach((link) => {
-      link.addEventListener("click", () => {
-        nav.classList.remove("active");
-
-        menuToggle.setAttribute("aria-expanded", "false");
-      });
-    });
-}
-
-/* =========================================================
-   8. ZAKAT CALCULATOR
+   2. ZAKAT CALCULATOR
    ---------------------------------------------------------
    - A button opens the calculator (a card on laptops, a bottom sheet on
      phones). "Quick" = one total. "Detailed" = one box for each kind of wealth.
@@ -1087,6 +416,13 @@ function initZakatCalculator() {
   const overlay = document.getElementById("zakat-overlay");
   const panel = document.getElementById("zakat-panel");
   if (!fab || !overlay || !panel) return;
+
+  /* The overlay sits inside the sticky header, which creates its own
+     stacking context, so the header's blue bar would paint over the popup.
+     Moving it to the end of <body> lets it centre over the whole page. */
+  if (overlay.parentNode !== document.body) {
+    document.body.appendChild(overlay);
+  }
 
   const $ = function (id) {
     return document.getElementById(id);
@@ -1573,27 +909,58 @@ function initZakatCalculator() {
 
   let returnFocusTo = null;
 
+  /* Open: the panel grows out of the centre (CSS zakatPanelIn).
+     Close: the panel shrinks back into the centre (CSS zakatPanelOut),
+     and only then is the overlay hidden. */
+  const CLOSE_MS = 240;
+  const reduceMotion =
+    window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)");
+  let closeTimer = null;
+
   function isOpen() {
-    return !overlay.hidden;
+    return !overlay.hidden && !overlay.classList.contains("is-closing");
   }
 
   function openPanel() {
+    if (closeTimer) {
+      clearTimeout(closeTimer);
+      closeTimer = null;
+    }
     returnFocusTo = document.activeElement;
+    overlay.classList.remove("is-closing");
     overlay.hidden = false;
     document.body.classList.add("zakat-open");
     fab.setAttribute("aria-expanded", "true");
     panel.focus({ preventScroll: true });
   }
 
-  function closePanel(giveFocusBack) {
+  function hideNow(giveFocusBack) {
+    closeTimer = null;
     overlay.hidden = true;
-    document.body.classList.remove("zakat-open");
-    fab.setAttribute("aria-expanded", "false");
+    overlay.classList.remove("is-closing");
     if (giveFocusBack !== false) {
       const target =
         returnFocusTo && document.contains(returnFocusTo) ? returnFocusTo : fab;
       target.focus();
     }
+  }
+
+  function closePanel(giveFocusBack, instant) {
+    if (overlay.hidden) return;
+    document.body.classList.remove("zakat-open");
+    fab.setAttribute("aria-expanded", "false");
+
+    if (instant || (reduceMotion && reduceMotion.matches)) {
+      if (closeTimer) clearTimeout(closeTimer);
+      hideNow(giveFocusBack);
+      return;
+    }
+    if (closeTimer) return; // already closing
+
+    overlay.classList.add("is-closing");
+    closeTimer = setTimeout(function () {
+      hideNow(giveFocusBack);
+    }, CLOSE_MS);
   }
 
   fab.addEventListener("click", function () {
@@ -1687,7 +1054,7 @@ function initZakatCalculator() {
     if (!modal) return;
 
     donatedAmount = due;
-    closePanel(false);
+    closePanel(false, true);
 
     modal.classList.add("zakat-only-mode", "open");
     modal.setAttribute("aria-hidden", "false");
@@ -1825,3 +1192,679 @@ function initZakatCalculator() {
   restore();
   applyLanguage(firstLanguage(), false);
 }
+
+/* =========================================================
+   3. TYPING ANIMATION
+========================================================= */
+
+function initTyping() {
+  const textElement = document.querySelector(".text");
+  if (!textElement) return;
+
+  const words = [
+    "Sponsor a Child",
+    "Rashan Drive",
+    "Rozgar Setup",
+    "Medical Aid",
+    "Khidmat Masjid-O-Madaris",
+    "Clothing Drive",
+    "Dawat-e-Iftaar",
+    "Beat the Heat",
+    "Waqf Qurbani",
+    "Plantation Drive",
+    "Corporate Social Responsibility",
+    "Flood Relief Drive",
+  ];
+
+  let wordIndex = 0;
+  let charIndex = 0;
+  let isDeleting = false;
+
+  function typeEffect() {
+    const currentWord = words[wordIndex];
+
+    charIndex += isDeleting ? -1 : 1;
+
+    textElement.innerHTML =
+      currentWord.substring(0, charIndex) + '<span class="cursor"></span>';
+
+    let speed = isDeleting ? 70 : 120;
+
+    if (!isDeleting && charIndex === currentWord.length) {
+      speed = 1000;
+      isDeleting = true;
+    }
+
+    if (isDeleting && charIndex === 0) {
+      isDeleting = false;
+      wordIndex = (wordIndex + 1) % words.length;
+      speed = 300;
+    }
+
+    setTimeout(typeEffect, speed);
+  }
+
+  typeEffect();
+}
+
+/* =========================================================
+   4. MAIN MENU / NAV
+   Same code as the main page: lines button opens the slide-in menu
+   (phones and tablets), X closes it, Projects opens its dropdown.
+========================================================= */
+
+function initNav() {
+  const menuToggle = document.getElementById("menu-toggle");
+  const closeBtn = document.getElementById("close-btn");
+  const nav = document.getElementById("nav-links");
+
+  if (!menuToggle || !closeBtn || !nav) return;
+
+  menuToggle.addEventListener("click", () => {
+    nav.classList.add("active");
+
+    menuToggle.setAttribute("aria-expanded", "true");
+  });
+
+  closeBtn.addEventListener("click", () => {
+    nav.classList.remove("active");
+
+    menuToggle.setAttribute("aria-expanded", "false");
+  });
+
+  const dropdowns = document.querySelectorAll(".nav-dropdown");
+
+  dropdowns.forEach((dropdown) => {
+    const button = dropdown.querySelector(".dropdown-toggle, .projects-toggle");
+    if (!button) return;
+
+    button.addEventListener("click", (event) => {
+      event.preventDefault();
+      event.stopPropagation();
+      dropdowns.forEach((otherDropdown) => {
+        if (otherDropdown !== dropdown) {
+          otherDropdown.classList.remove("open");
+
+          const otherButton = otherDropdown.querySelector(
+            ".dropdown-toggle, .projects-toggle",
+          );
+          otherButton?.setAttribute("aria-expanded", "false");
+        }
+      });
+      const isOpen = dropdown.classList.toggle("open");
+
+      button.setAttribute("aria-expanded", isOpen ? "true" : "false");
+    });
+  });
+
+  document.addEventListener("click", () => {
+    dropdowns.forEach((dropdown) => {
+      dropdown.classList.remove("open");
+
+      const button = dropdown.querySelector(
+        ".dropdown-toggle, .projects-toggle",
+      );
+      button?.setAttribute("aria-expanded", "false");
+    });
+  });
+
+  document
+    .querySelectorAll(
+      ".projects-menu a, .nav-link:not(.projects-toggle), .nav-donate, .nav-sponsor",
+    )
+    .forEach((link) => {
+      link.addEventListener("click", () => {
+        nav.classList.remove("active");
+
+        menuToggle.setAttribute("aria-expanded", "false");
+      });
+    });
+}
+
+/* =========================================================
+   5. TEAM MEMBERS
+   ---------------------------------------------------------
+   Team ka poora section is list se banta hai.
+
+   NAYA MEMBER ADD KARNE KE LIYE: neeche kisi bhi line ki tarah
+   ek nayi line copy karke list mein paste karein:
+
+     { name: "Naam", role: "Designation", image: "photo.png" },
+
+   - name   : member ka naam
+   - role   : designation
+   - image  : photo ki file ka naam (Images folder mein rakhein).
+              Poora path bhi de sakte hain, jaise "../../Images/team/ali.jpg"
+              ya "https://..." link.
+              Photo na mile ya image khali ho to naam ke pehle huroof
+              wala card dikhta hai.
+
+   Member HATANE ke liye us ki line delete kar dein.
+   Cards, dots aur arrows apne aap theek ho jate hain.
+   List ki tarteeb hi cards ki tarteeb hai.
+========================================================= */
+
+// Jis folder mein team ki photos hain (page ke hisaab se)
+const TEAM_IMAGE_FOLDER = "../../Images/Team/";
+
+const TEAM_MEMBERS = [
+  {
+    name: "Aseef Uddin",
+    role: "President",
+    image: "Aseef Uddin- President.png",
+  },
+  {
+    name: "Neha Naeem",
+    role: "Vice President",
+    image: "Neha Naeem- Vice President.png",
+  },
+  {
+    name: "M.Owaiz Khan",
+    role: "General Secretary",
+    image: "M.Owaiz Khan- General Secretary.png",
+  },
+  {
+    name: "Syeda Asbah Mumtaz",
+    role: "Managing Director",
+    image: "Syeda Asbah Mumtaz- Managing Director.png",
+  },
+  {
+    name: "M.Sheraz Khan",
+    role: "Finance Secretary",
+    image: "M.Sheraz Khan- Finance Secretary.png",
+  },
+  {
+    name: "Sheeza Fatima",
+    role: "Finance Manager",
+    image: "Sheeza Fatima- Finance Manager.png",
+  },
+  {
+    name: "Sameer Siddiqui",
+    role: "Joint Secretary",
+    image: "Sameer Siddiqui- Joint Secretary.png",
+  },
+  {
+    name: "Firza Fatima",
+    role: "Core Member",
+    image: "Firza Fatima- Core Member.png",
+  },
+  {
+    name: "M.Mudassir",
+    role: "Core Member",
+    image: "M.Mudassir- Core Member.png",
+  },
+  {
+    name: "Mahira Arif",
+    role: "SMM & Content Writer",
+    image: "Mahira Arif- SMM & Content Writer.png",
+  },
+  {
+    name: "Muhammad Hammad",
+    role: "CSR Officer",
+    image: "Hammad- CSR Officer.png",
+  },
+  {
+    name: "Usman Khan",
+    role: "Marketing Executive",
+    image: "Usman Khan- Marketing Executive.png",
+  },
+  {
+    name: "Shayan Imran",
+    role: "Content Creator",
+    image: "Shayan Imran- Content Creator.png",
+  },
+  {
+    name: "Hashir Malik",
+    role: "Graphic Designer",
+    image: "Hashir Malik- Graphic Designer.png",
+  },
+  {
+    name: "Mishal Sabir",
+    role: "Animator",
+    image: "Mishal Sabir- Animator.png",
+  },
+  {
+    name: "Muhammad Ali",
+    role: "Video Editor",
+    image: "Muhammad Ali- Video Editor.png",
+  }
+];
+
+function resolveTeamImage(path) {
+  const value = (path || "").trim();
+  if (!value) return "";
+  // full link or already a path -> use as is, otherwise add the folder
+  if (/^(https?:)?\/\//i.test(value) || /^\.{0,2}\//.test(value)) return value;
+  return TEAM_IMAGE_FOLDER + value;
+}
+
+function getInitials(name) {
+  return name
+    .split(/\s+/)
+    .filter(Boolean)
+    .slice(0, 2)
+    .map(function (word) {
+      return word.charAt(0).toUpperCase();
+    })
+    .join("");
+}
+
+function createTeamCard(member) {
+  const card = document.createElement("div");
+  card.className = "sh-team-card";
+
+  function showInitials() {
+    if (card.querySelector(".sh-team-card-fallback")) return;
+
+    const fallback = document.createElement("div");
+    fallback.className = "sh-team-card-fallback";
+    fallback.setAttribute("aria-hidden", "true");
+    fallback.textContent = getInitials(member.name);
+    card.insertBefore(fallback, card.firstChild);
+  }
+
+  const src = resolveTeamImage(member.image);
+
+  if (src) {
+    const img = document.createElement("img");
+    img.alt = member.name;
+    img.decoding = "async";
+    img.addEventListener("error", function () {
+      img.remove();
+      showInitials();
+    });
+    img.src = src;
+    card.appendChild(img);
+  } else {
+    showInitials();
+  }
+
+  const overlay = document.createElement("div");
+  overlay.className = "sh-team-card-overlay";
+  card.appendChild(overlay);
+
+  const info = document.createElement("div");
+  info.className = "sh-team-card-info";
+
+  const nameEl = document.createElement("h3");
+  nameEl.textContent = member.name;
+
+  const roleEl = document.createElement("span");
+  roleEl.textContent = member.role || "";
+
+  info.appendChild(nameEl);
+  info.appendChild(roleEl);
+  card.appendChild(info);
+
+  return card;
+}
+
+function renderTeam() {
+  const section = document.getElementById("our-team");
+  const stage = document.getElementById("sh-team-stage");
+  if (!section || !stage) return;
+
+  // only members that have a name
+  const members = TEAM_MEMBERS.filter(function (member) {
+    return member && typeof member.name === "string" && member.name.trim();
+  }).map(function (member) {
+    return {
+      name: member.name.trim(),
+      role: (member.role || "").trim(),
+      image: member.image,
+    };
+  });
+
+  stage.textContent = "";
+
+  // empty list: hide the whole section
+  if (!members.length) {
+    section.hidden = true;
+    return;
+  }
+
+  section.hidden = false;
+  members.forEach(function (member) {
+    stage.appendChild(createTeamCard(member));
+  });
+
+  // a single member does not need arrows or dots
+  if (members.length < 2) {
+    ["sh-team-prev", "sh-team-next", "sh-team-dots"].forEach(function (id) {
+      const el = document.getElementById(id);
+      if (el) el.style.display = "none";
+    });
+  }
+}
+
+/* =========================================================
+   6. TEAM CAROUSEL
+========================================================= */
+
+function initTeamCarousel() {
+  const stage = document.getElementById("sh-team-stage");
+  const cards = Array.from(document.querySelectorAll(".sh-team-card"));
+  const prevBtn = document.getElementById("sh-team-prev");
+  const nextBtn = document.getElementById("sh-team-next");
+  const dotsContainer = document.getElementById("sh-team-dots");
+  const activeName = document.getElementById("sh-team-active-name");
+  const activeRole = document.getElementById("sh-team-active-role");
+
+  if (!stage || !cards.length || !prevBtn || !nextBtn || !dotsContainer) {
+    return;
+  }
+
+  const reduceMotion = window.matchMedia(
+    "(prefers-reduced-motion: reduce)",
+  ).matches;
+
+  let currentIndex = 0;
+  let isAnimating = false;
+  let autoPlay;
+
+  /* ---------- dots ---------- */
+
+  cards.forEach(function (_, index) {
+    const dot = document.createElement("button");
+    dot.type = "button";
+    dot.className = "sh-team-dot";
+    dot.setAttribute("aria-label", "Show team member " + (index + 1));
+    dot.addEventListener("click", function () {
+      goTo(index);
+    });
+    dotsContainer.appendChild(dot);
+  });
+
+  const dots = Array.from(dotsContainer.querySelectorAll(".sh-team-dot"));
+
+  /* ---------- position of a card relative to the active one
+     -2 / -1 / 0 / +1 / +2 ---------- */
+
+  function getRelativePosition(index) {
+    let difference = index - currentIndex;
+    const total = cards.length;
+
+    if (difference > total / 2) difference -= total;
+    if (difference < -total / 2) difference += total;
+
+    return difference;
+  }
+
+  function renderCards() {
+    cards.forEach(function (card, index) {
+      const position = getRelativePosition(index);
+
+      card.classList.remove(
+        "sh-center",
+        "sh-left",
+        "sh-right",
+        "sh-left-two",
+        "sh-right-two",
+        "sh-hidden",
+      );
+
+      if (position === 0) card.classList.add("sh-center");
+      else if (position === -1) card.classList.add("sh-left");
+      else if (position === 1) card.classList.add("sh-right");
+      else if (position === -2) card.classList.add("sh-left-two");
+      else if (position === 2) card.classList.add("sh-right-two");
+      else card.classList.add("sh-hidden");
+    });
+
+    const activeCard = cards[currentIndex];
+
+    if (activeCard) {
+      const heading = activeCard.querySelector(".sh-team-card-info h3");
+      const role = activeCard.querySelector(".sh-team-card-info span");
+
+      if (heading && activeName) {
+        activeName.textContent = heading.textContent.trim();
+      }
+      if (role && activeRole) {
+        activeRole.textContent = role.textContent.trim();
+      }
+    }
+
+    dots.forEach(function (dot, index) {
+      dot.classList.toggle("active", index === currentIndex);
+    });
+  }
+
+  function goTo(index) {
+    if (isAnimating || cards.length < 2) return;
+
+    isAnimating = true;
+    currentIndex = (index + cards.length) % cards.length;
+    renderCards();
+
+    setTimeout(function () {
+      isAnimating = false;
+    }, 650);
+
+    restartAutoPlay();
+  }
+
+  prevBtn.addEventListener("click", function () {
+    goTo(currentIndex - 1);
+  });
+
+  nextBtn.addEventListener("click", function () {
+    goTo(currentIndex + 1);
+  });
+
+  /* ---------- keyboard (only while the section is on screen) ---------- */
+
+  document.addEventListener("keydown", function (event) {
+    const teamSection = document.getElementById("our-team");
+    if (!teamSection) return;
+
+    const rect = teamSection.getBoundingClientRect();
+    const isVisible = rect.top < window.innerHeight && rect.bottom > 0;
+    if (!isVisible) return;
+
+    if (event.key === "ArrowLeft") goTo(currentIndex - 1);
+    if (event.key === "ArrowRight") goTo(currentIndex + 1);
+  });
+
+  /* ---------- autoplay (off for people who asked for less motion) ---------- */
+
+  function startAutoPlay() {
+    if (cards.length < 2 || reduceMotion) return;
+
+    autoPlay = setInterval(function () {
+      goTo(currentIndex + 1);
+    }, 5000);
+  }
+
+  function restartAutoPlay() {
+    clearInterval(autoPlay);
+    startAutoPlay();
+  }
+
+  /* ---------- touch swipe ---------- */
+
+  let touchStartX = 0;
+
+  stage.addEventListener(
+    "touchstart",
+    function (event) {
+      touchStartX = event.changedTouches[0].screenX;
+    },
+    { passive: true },
+  );
+
+  stage.addEventListener(
+    "touchend",
+    function (event) {
+      const distance = event.changedTouches[0].screenX - touchStartX;
+
+      if (Math.abs(distance) < 45) return;
+
+      goTo(distance < 0 ? currentIndex + 1 : currentIndex - 1);
+    },
+    { passive: true },
+  );
+
+  renderCards();
+  startAutoPlay();
+}
+
+/* =========================================================
+   7. FOOTER SCROLL ANIMATION
+========================================================= */
+
+function initFooterAnimation() {
+  const animatedElements = document.querySelectorAll(
+    ".footer .footer-col, .footer .footer-bottom p",
+  );
+
+  // Very old browsers: just show everything
+  if (!("IntersectionObserver" in window)) {
+    animatedElements.forEach(function (element) {
+      element.classList.add("animate");
+    });
+    return;
+  }
+
+  const observer = new IntersectionObserver(
+    function (entries, obs) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("animate");
+          obs.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.15 },
+  );
+
+  animatedElements.forEach(function (element) {
+    observer.observe(element);
+  });
+}
+
+/* ==========================================================================
+   8. PROJECT PAGES LOCK
+   --------------------------------------------------------------------------
+   Same lock as the main page. While Core / Seasonal project pages are being
+   worked on, their links show an "Under Maintenance" popup instead of opening.
+
+   To open the pages again, change the line below to  false.
+   (The main page has its own switch in script.js.)
+   ========================================================================== */
+
+const PROJECTS_LOCKED = true;
+
+(function () {
+  if (!PROJECTS_LOCKED) return;
+
+  const LOCKED_PATHS = ["projects/coreProjects/", "projects/seasonalProjects/"];
+
+  function isLockedLink(anchor) {
+    if (!anchor) return false;
+    const href = (anchor.getAttribute("href") || "").replace(/\\/g, "/");
+    return LOCKED_PATHS.some(function (path) {
+      return href.indexOf(path) !== -1;
+    });
+  }
+
+  function buildModal() {
+    const modal = document.createElement("div");
+    modal.className = "lock-modal";
+    modal.id = "lock-modal";
+    modal.setAttribute("aria-hidden", "true");
+    modal.innerHTML =
+      '<div class="lock-backdrop" data-lock-close></div>' +
+      '<div class="lock-dialog" role="dialog" aria-modal="true" aria-labelledby="lock-title">' +
+      '<button type="button" class="lock-close" data-lock-close aria-label="Close">' +
+      '<i class="fa-solid fa-xmark"></i></button>' +
+      '<div class="lock-icon"><i class="fa-solid fa-lock"></i></div>' +
+      '<span class="lock-eyebrow">UNDER MAINTENANCE</span>' +
+      '<h2 id="lock-title">Page Temporarily <span>Locked</span></h2>' +
+      "<p>We are currently working on our project pages to bring you a better " +
+      "experience. This page will be available again very soon.</p>" +
+      '<button type="button" class="lock-ok" data-lock-close>Got it</button>' +
+      "</div>";
+    document.body.appendChild(modal);
+    return modal;
+  }
+
+  let modal = null;
+
+  function openLockModal() {
+    if (!modal) modal = buildModal();
+
+    // close the slide-in menu (if it is open) so it is not left behind the popup
+    const navMenu = document.getElementById("nav-links");
+    const navButton = document.getElementById("menu-toggle");
+    if (navMenu) navMenu.classList.remove("active");
+    if (navButton) navButton.setAttribute("aria-expanded", "false");
+
+    requestAnimationFrame(function () {
+      modal.classList.add("is-open");
+      modal.setAttribute("aria-hidden", "false");
+    });
+    document.body.style.overflow = "hidden";
+  }
+
+  function closeLockModal() {
+    if (!modal) return;
+    modal.classList.remove("is-open");
+    modal.setAttribute("aria-hidden", "true");
+    document.body.style.overflow = "";
+  }
+
+  // Capture phase: runs before every other click handler
+  document.addEventListener(
+    "click",
+    function (event) {
+      const anchor = event.target.closest && event.target.closest("a");
+
+      if (anchor && isLockedLink(anchor)) {
+        event.preventDefault();
+        event.stopImmediatePropagation();
+        openLockModal();
+        return;
+      }
+
+      if (event.target.closest && event.target.closest("[data-lock-close]")) {
+        closeLockModal();
+      }
+    },
+    true,
+  );
+
+  // Middle-click (open in new tab) is blocked too
+  document.addEventListener(
+    "auxclick",
+    function (event) {
+      const anchor = event.target.closest && event.target.closest("a");
+      if (anchor && isLockedLink(anchor)) {
+        event.preventDefault();
+        event.stopImmediatePropagation();
+        openLockModal();
+      }
+    },
+    true,
+  );
+
+  document.addEventListener("keydown", function (event) {
+    if (event.key === "Escape") closeLockModal();
+  });
+})();
+
+/* =========================================================
+   9. All Functions Called After DOM Loaded
+========================================================= */
+
+document.addEventListener("DOMContentLoaded", function () {
+  renderTeam();
+  initTyping();
+  initFooterAnimation();
+  initTeamCarousel();
+  initDonationPopup();
+  initSponsorPopup();
+  initSponsorForm();
+  initNav();
+  initZakatCalculator();
+});

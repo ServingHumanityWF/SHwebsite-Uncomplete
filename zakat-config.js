@@ -29,10 +29,10 @@
 ========================================================= */
 
 window.ZAKAT_CONFIG = {
-  updated: "2026-11-18",
+  updated: "2026-12-1",
 
-  goldPerGram: 35060, // PKR per gram of 24K gold  (408936 / 11.664)
-  silverPerGram: 454.3, // PKR per gram of silver  (5,228 / 11.664)
+  goldPerGram: 34036, // PKR per gram of 24K gold  (410,936 / 11.664)
+  silverPerGram: 440.7, // PKR per gram of silver  (5,343 / 11.664)
 
   // "silver" (recommended for cash and mixed wealth, and the common choice in
   // Pakistan) or "gold" (only if all your wealth is gold)
