@@ -130,53 +130,6 @@
   requestAnimationFrame(tick);
 })();
 
-
-// document.addEventListener("DOMContentLoaded", function () {
-//   const loader = document.getElementById("page-loader");
-//   const fill = document.querySelector(".loader-bar-fill");
-//   const percent = document.getElementById("loader-percent");
-
-//   if (!loader || !fill || !percent) {
-//     console.log("Loader elements not found!");
-//     return;
-//   }
-
-//   let progress = 0;
-
-//   fill.style.width = "0%";
-//   percent.textContent = "0%";
-
-//   const loading = setInterval(function () {
-//     if (progress < 90) {
-//       progress += Math.floor(Math.random() * 3) + 1;
-
-//       if (progress > 90) {
-//         progress = 90;
-//       }
-
-//       fill.style.width = progress + "%";
-//       percent.textContent = progress + "%";
-//     }
-//   }, 80);
-
-//   window.addEventListener("load", function () {
-//     clearInterval(loading);
-
-//     progress = 100;
-
-//     fill.style.width = "100%";
-//     percent.textContent = "100%";
-
-//     setTimeout(function () {
-//       loader.classList.add("loader-hidden");
-
-//       setTimeout(function () {
-//         loader.style.display = "none";
-//       }, 900);
-//     }, 700);
-//   });
-// });
-
 /* =========================================================
    1. DONATE POPUP + COPY BUTTONS
 ========================================================= */
@@ -1661,7 +1614,7 @@ const VOLUNTEERS = [
     role: "Marketing Representative",
     icon: "fa-user",
     text: "Marketing Representative, I want to say that Serving Humanity is doing an incredible job. They are making a real difference in people’s lives, and it’s inspiring to see the impact. The dedication and hard work of everyone involved are truly commendable. Keep up the fantastic work and know you’re making the world a better place. The compassion and teamwork I’ve witnessed here are unmatched. I’m genuinely proud to be part of this transformative journey.",
-  }
+  },
 ];
 
 // Volunteer Layout
@@ -1679,9 +1632,7 @@ let volunteerCurrentIndex = 0;
 function getVolunteerLayout() {
   const width = window.innerWidth;
 
-  return VOLUNTEER_LAYOUT.find(
-    (layout) => width <= layout.maxWidth
-  );
+  return VOLUNTEER_LAYOUT.find((layout) => width <= layout.maxWidth);
 }
 
 // Create Volunteer Card
@@ -1737,9 +1688,7 @@ function renderVolunteers() {
 
   track.replaceChildren(fragment);
 
-  volunteerCards = Array.from(
-    track.querySelectorAll(".volunteer-card")
-  );
+  volunteerCards = Array.from(track.querySelectorAll(".volunteer-card"));
 }
 
 // Apply Volunteer Layout
@@ -1752,8 +1701,7 @@ function applyVolunteerLayout() {
   const layout = getVolunteerLayout();
 
   const cardWidth =
-    (viewport.clientWidth - layout.gap * (layout.perView - 1)) /
-    layout.perView;
+    (viewport.clientWidth - layout.gap * (layout.perView - 1)) / layout.perView;
 
   track.style.gap = layout.gap + "px";
 
@@ -1771,10 +1719,7 @@ function applyVolunteerLayout() {
 
 // Get Volunteer Maximum Index
 function getVolunteerMaxIndex() {
-  return Math.max(
-    0,
-    volunteerCards.length - getVolunteerLayout().perView
-  );
+  return Math.max(0, volunteerCards.length - getVolunteerLayout().perView);
 }
 
 // Update Volunteer Dots
@@ -1783,14 +1728,9 @@ function updateVolunteerDots() {
 
   if (!dotsContainer) return;
 
-  dotsContainer
-    .querySelectorAll(".volunteer-dot")
-    .forEach((dot, index) => {
-      dot.classList.toggle(
-        "active",
-        index === volunteerCurrentIndex
-      );
-    });
+  dotsContainer.querySelectorAll(".volunteer-dot").forEach((dot, index) => {
+    dot.classList.toggle("active", index === volunteerCurrentIndex);
+  });
 }
 
 // Create Volunteer Dots
@@ -1809,10 +1749,7 @@ function createVolunteerDots() {
     dot.type = "button";
     dot.className = "volunteer-dot";
 
-    dot.setAttribute(
-      "aria-label",
-      "Volunteer slide " + (i + 1)
-    );
+    dot.setAttribute("aria-label", "Volunteer slide " + (i + 1));
 
     dot.addEventListener("click", () => {
       volunteerCurrentIndex = i;
@@ -1837,17 +1774,13 @@ function updateVolunteerSlider() {
 
   if (!dimensions) return;
 
-  const move =
-    (dimensions.cardWidth + dimensions.gap) *
-    volunteerCurrentIndex;
+  const move = (dimensions.cardWidth + dimensions.gap) * volunteerCurrentIndex;
 
-  track.style.transform =
-    "translate3d(-" + move + "px, 0, 0)";
+  track.style.transform = "translate3d(-" + move + "px, 0, 0)";
 
   prevBtn.disabled = volunteerCurrentIndex === 0;
 
-  nextBtn.disabled =
-    volunteerCurrentIndex >= getVolunteerMaxIndex();
+  nextBtn.disabled = volunteerCurrentIndex >= getVolunteerMaxIndex();
 
   updateVolunteerDots();
 }
@@ -1884,7 +1817,7 @@ function initVolunteerResize() {
     resizeTimer = setTimeout(() => {
       volunteerCurrentIndex = Math.min(
         volunteerCurrentIndex,
-        getVolunteerMaxIndex()
+        getVolunteerMaxIndex(),
       );
 
       createVolunteerDots();
@@ -2056,7 +1989,7 @@ function applyImpactLayout() {
   if (!container) return;
 
   const layout = IMPACT_LAYOUT.find(
-    (item) => window.innerWidth <= item.maxWidth
+    (item) => window.innerWidth <= item.maxWidth,
   );
 
   container.style.gridTemplateColumns =
@@ -2078,10 +2011,7 @@ function initImpactResize() {
 
 // Animate Impact Counter
 function animateImpactCounter(element) {
-  const target = parseInt(
-    element.getAttribute("data-target"),
-    10
-  );
+  const target = parseInt(element.getAttribute("data-target"), 10);
 
   if (isNaN(target)) return;
 
@@ -2112,9 +2042,7 @@ function animateImpactCounter(element) {
 function initImpactCounter() {
   const impactSection = document.querySelector(".impact-section");
 
-  const numbers = document.querySelectorAll(
-    ".stat-box .number"
-  );
+  const numbers = document.querySelectorAll(".stat-box .number");
 
   if (!impactSection || !numbers.length) return;
 
@@ -2132,7 +2060,7 @@ function initImpactCounter() {
     },
     {
       threshold: 0.25,
-    }
+    },
   );
 
   observer.observe(impactSection);
@@ -2184,7 +2112,6 @@ function initFooterAnimation() {
 ===================================== */
 
 function initBackToTop() {
-
   const backToTop = document.getElementById("back-to-top");
 
   // Agar button HTML mein nahi hai to function stop
@@ -2192,23 +2119,19 @@ function initBackToTop() {
 
   // Scroll hone par button show/hide karna
   function toggleBackToTop() {
-
     if (window.scrollY > 550) {
       backToTop.classList.add("show");
     } else {
       backToTop.classList.remove("show");
     }
-
   }
 
   // Button click hone par page top par le jana
   function scrollToTop() {
-
     window.scrollTo({
       top: 0,
-      behavior: "smooth"
+      behavior: "smooth",
     });
-
   }
 
   // Scroll event
@@ -2219,7 +2142,6 @@ function initBackToTop() {
 
   // Initial check
   toggleBackToTop();
-
 }
 
 /* ============================================================

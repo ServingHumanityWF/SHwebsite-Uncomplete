@@ -319,113 +319,6 @@ html::-webkit-scrollbar-thumb:hover {
   overflow: hidden;
 }
 
-/* #page-loader {
-  position: fixed !important;
-  top: 0 !important;
-  left: 0 !important;
-  width: 100vw !important;
-  height: 100vh !important;
-  z-index: 999999 !important;
-  display: flex !important;
-  align-items: center;
-  justify-content: center;
-  background: #062f42;
-  overflow: hidden;
-  opacity: 1;
-  visibility: visible;
-  transition:
-    opacity 0.8s ease,
-    visibility 0.8s ease;
-}
-
-#page-loader.loader-hidden {
-  opacity: 0 !important;
-  visibility: hidden !important;
-  pointer-events: none !important;
-}
-
-.loader-wrapper {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-}
-
-.loader-anniversary {
-  position: absolute;
-  inset: 0;
-  width: 100% !important;
-  height: 100% !important;
-  max-width: none !important;
-  max-height: none !important;
-  object-fit: cover;
-  object-position: center;
-  display: block;
-  animation: loaderImageIn 1.2s ease-out forwards;
-}
-
-#page-loader::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: rgba(0, 20, 35, 0.25);
-  pointer-events: none;
-}
-
-@keyframes loaderImageIn {
-  from {
-    opacity: 0;
-    transform: scale(1.05);
-  }
-  to {
-    opacity: 1;
-    transform: scale(1);
-  }
-}
-
-.loader-loading {
-  position: absolute;
-  z-index: 5;
-  left: 50%;
-  bottom: 5%;
-  transform: translateX(-50%);
-  width: min(430px, 75%);
-  text-align: center;
-}
-
-.loader-bar {
-  width: 100%;
-  height: 7px;
-  background: rgba(255, 255, 255, 0.3);
-  border-radius: 20px;
-  overflow: hidden;
-}
-
-.loader-bar-fill {
-  width: 0%;
-  height: 100%;
-  border-radius: 20px;
-  background: linear-gradient(90deg, #00a86b, #0bd69a);
-  box-shadow: 0 0 15px rgba(0, 168, 107, 0.7);
-  transition: width 0.15s ease;
-}
-
-.loader-info {
-  margin-top: 10px;
-  display: flex;
-  justify-content: center;
-  gap: 10px;
-  color: white;
-  font-family: "Roboto Condensed", sans-serif;
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 2px;
-}
-
-#loader-percent {
-  color: #00a86b;
-} */
-
 /* =========================================================
    HEADER  -  TOP BAR (logo, Donate Now, Be a Sponsor, typing line and Navbar)
 ========================================================= */
@@ -1582,8 +1475,8 @@ body.donation-lock {
   color: #032f59;
   background: linear-gradient(135deg, #ffd23f 0%, #ff9f1c 100%);
   box-shadow:
-    0 0 0 3px #ffffff,
-    0 12px 30px rgba(255, 159, 28, 0.5),
+    0 0 0 1.5px #ffffff,
+    0 12px 30px rgb(55 34 6 / 82%),
     0 4px 14px rgba(3, 47, 89, 0.3);
   font-family: "Roboto Condensed", Arial, sans-serif;
   font-size: 16px;
@@ -1594,7 +1487,7 @@ body.donation-lock {
   transition:
     transform 0.25s ease,
     box-shadow 0.25s ease;
-  animation: zoomEffect 1.5s ease-in-out infinite;
+  animation: zoomEffect 1.8s ease-in-out infinite;
 }
 
 @keyframes zoomEffect {
@@ -2595,7 +2488,7 @@ body.zakat-open {
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
-  padding: 80px 6%;
+  padding: 50px 65px;
   box-sizing: border-box;
   overflow: hidden;
 }
@@ -2667,7 +2560,7 @@ body.zakat-open {
   font-size: 3.5em;
   font-weight: 900;
   line-height: 1;
-  letter-spacing: -2px;
+  letter-spacing: -1px;
   max-width: 760px;
 }
 
@@ -2918,7 +2811,6 @@ body.zakat-open {
   max-width: 620px;
   margin: 14px auto 18px;
   color: #607080;
-  font-family: "Roboto Condensed", sans-serif;
   font-size: 16px;
   line-height: 1.7;
 }
@@ -3158,9 +3050,10 @@ body.zakat-open {
   display: inline-flex;
   align-items: center;
   gap: 9px;
-  margin-bottom: 14px;
+  margin-bottom: 11px;
   color: #00a86b;
-  font-size: 11px;
+  font-family: "Roboto Condensed", sans-serif;
+  font-size: 13px;
   font-weight: 800;
   letter-spacing: 2px;
   text-transform: uppercase;
@@ -3176,12 +3069,12 @@ body.zakat-open {
 }
 
 .upcoming-heading h2 {
-  margin-bottom: 15px;
+  margin: 0;
   color: #06477f;
   font-family: "Roboto Condensed", sans-serif;
-  font-size: clamp(42px, 5vw, 62px);
+  font-size: clamp(30px, 4vw, 42px);
   font-weight: 800;
-  line-height: 0.95;
+  line-height: 1.15;
 }
 
 .upcoming-heading h2 span {
@@ -3189,11 +3082,11 @@ body.zakat-open {
 }
 
 .upcoming-heading p {
-  max-width: 690px;
-  margin: 0 auto;
-  color: #64788b;
-  font-size: 15px;
-  line-height: 1.8;
+  max-width: 620px;
+  margin: 14px auto 18px;
+  color: #607080;
+  font-size: 16px;
+  line-height: 1.7;
 }
 
 .upcoming-card {
@@ -4442,7 +4335,7 @@ body.zakat-open {
 ========================================================= */
 
 .footer-container {
-  width: min(1300px, 92%);
+  width: min(1300px, 90%);
   margin: 0 auto;
   display: grid;
   grid-template-columns: 1.35fr 0.9fr 1fr 1.1fr;
@@ -4743,16 +4636,16 @@ body.zakat-open {
   position: fixed;
   right: 25px;
   bottom: 25px;
-  width: 58px;
-  height: 58px;
+  width: 55px;
+  height: 55px;
   display: flex;
   align-items: center;
   justify-content: center;
   background: #25d366;
   color: #ffffff;
-  border-radius: 50%;
+  border-radius: 35%;
   font-size: 32px;
-  box-shadow: 0 5px 20px rgba(5, 89, 23, 0.5);
+  box-shadow: 0 5px 20px rgba(5, 89, 23, 0.7);
   z-index: 9999;
   animation: whatsappMove 1.5s ease-in-out infinite;
   transition: transform 0.3s ease;
@@ -4780,17 +4673,17 @@ body.zakat-open {
 
 .back-to-top {
   position: fixed;
-  right: 29px;
-  bottom: 110px;
-  width: 46px;
-  height: 46px;
+  right: 25px;
+  bottom: 106px;
+  width: 45px;
+  height: 45px;
   display: grid;
   place-items: center;
   border: 1px solid rgba(255, 255, 255, 0.2);
-  border-radius: 50%;
+  border-radius: 35%;
   color: #ffffff;
   background: linear-gradient(135deg, #06477f, #00a86b);
-  box-shadow: 0 10px 24px rgba(6, 71, 127, 0.24);
+  box-shadow: 0 5px 20px rgba(5, 89, 23, 0.7);
   cursor: pointer;
   opacity: 0;
   visibility: hidden;
@@ -4940,10 +4833,10 @@ body.zakat-open {
 }
 
 /* ============================================================
-   MISSION PAGE — RESPONSIVE STYLES
+   MAIN PAGE — RESPONSIVE STYLES
    Organized in the same order as the HTML page:
    HEADER → MAIN CONTENT → PROJECTS SLIDER → FOOTER → POPUPS
-   Removed selectors that do not exist in mission.html.
+   Removed selectors that do not exist in index.html.
    Runtime state classes retained: .open, .is-nudge, .is-closing
 ============================================================ */
 
@@ -4956,7 +4849,13 @@ body.zakat-open {
     object-fit: none;
   }
   .loader-loading {
-    bottom: 20%;
+    bottom: 10%;
+  }
+  .loader-bar {
+    height: 4px;
+  }
+  .loader-info {
+    font-size: 11px;
   } */
   .sh-logo {
     width: var(--size-s);
@@ -4979,7 +4878,7 @@ body.zakat-open {
     font-size: 12px;
   }
   .foundationLogo {
-    width: 60vw;
+    width: 52vw;
   }
   .projects-dropdown:hover .projects-menu {
     opacity: 1;
@@ -5064,7 +4963,8 @@ body.zakat-open {
     height: 50px !important;
     box-sizing: border-box !important;
     justify-content: flex-start !important;
-    padding: 0 10px !important;
+    padding: 0 !important;
+    font-size: 14px;
   }
   .projects-dropdown {
     width: 100% !important;
@@ -5145,7 +5045,8 @@ body.zakat-open {
     right: -100% !important;
     width: min(340px, 88%) !important;
     height: 100vh !important;
-    padding: 80px 20px 30px !important;
+    height: 100dvh !important;
+    padding: 80px 20px !important;
     box-sizing: border-box !important;
     display: flex !important;
     align-items: flex-start !important;
@@ -5155,6 +5056,13 @@ body.zakat-open {
     overflow-y: auto !important;
     transition: right 0.4s ease;
     z-index: 10010 !important;
+  }
+  .nav_logo {
+    position: absolute !important;
+    top: 15px !important;
+    width: 52vw !important;
+    align-items: center !important;
+    justify-content: center !important;
   }
   .close-btn {
     display: none !important;
@@ -5187,7 +5095,7 @@ body.zakat-open {
   .typing-content .menu-toggle {
     position: absolute !important;
     top: 50% !important;
-    right: 8px !important;
+    right: 4px !important;
     left: auto !important;
     transform: translateY(-50%) !important;
     width: 44px !important;
@@ -5201,8 +5109,8 @@ body.zakat-open {
     border-radius: 8px !important;
     background: transparent !important;
     box-shadow: none !important;
-    color: #ffffff !important;
-    font-size: 26px !important;
+    color: #ffd700 !important;
+    font-size: 22px !important;
     line-height: 1 !important;
     cursor: pointer;
     -webkit-tap-highlight-color: transparent;
@@ -5235,7 +5143,7 @@ body.zakat-open {
     min-height: 0;
   }
   .project-category-title {
-    font-size: 15px;
+    font-size: 12px;
   }
   .project-category a {
     display: flex;
@@ -5257,23 +5165,6 @@ body.zakat-open {
     padding: 9px 10px;
   }
   .projects-dropdown .projects-menu {
-    position: absolute;
-    top: 100%;
-    left: 50%;
-    width: 600px;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 30px;
-    padding: 22px;
-    box-sizing: border-box;
-    background: linear-gradient(135deg, #f4fbfd 0%, #eef8f5 50%, #f8fcfd 100%);
-    border-radius: 15px;
-    border: 1px solid rgba(6, 71, 127, 0.08);
-    box-shadow: 0 20px 50px rgba(6, 71, 127, 0.16);
-    transform: translateX(-50%) translateY(10px);
-    opacity: 0;
-    visibility: hidden;
-    pointer-events: none;
     transition:
       opacity 0.3s ease,
       transform 0.3s ease,
@@ -5302,12 +5193,12 @@ body.zakat-open {
     gap: 12px !important;
   }
   .projects-dropdown .project-category {
-    margin-bottom: 10px !important;
+    margin-bottom: 26px !important;
   }
   .projects-dropdown .project-category a {
     min-height: 36px;
-    padding: 8px 6px !important;
-    font-size: 13px !important;
+    padding: 8px 12px !important;
+    font-size: 11px !important;
     gap: 9px !important;
   }
   .projects-dropdown .project-category a i {
@@ -5318,25 +5209,15 @@ body.zakat-open {
   .donateIcon,
   .sponsorIcon,
   .zakatIcon {
-    font-size: 14px;
-    margin-left: 5px;
+    font-size: 10px;
+    margin-left: 4px;
   }
   .typing-content {
-    height: 55px;
-    padding: 0 10px;
-    position: relative;
-    min-height: 45px;
     padding-left: 10px;
-    padding-right: 40px;
-    align-items: center;
-    font-size: 0.75rem;
     justify-content: flex-start;
   }
   .typing-heading {
-    font-size: 0.75rem;
-  }
-  .text {
-    width: 120px;
+    margin-right: 0;
   }
   .container-five {
     width: 100%;
@@ -5350,14 +5231,15 @@ body.zakat-open {
   }
   .static,
   .text {
-    font-size: 0.8rem;
+    font-size: 11.5px;
+    padding-right: 4px;
   }
   .header-content {
     justify-content: center;
     flex-direction: column;
     align-items: center;
     gap: 10px;
-    padding: 7px 10px;
+    padding: 8px clamp(10px, 3vw, 75px);
   }
   .welfareLogo {
     width: auto;
@@ -5372,30 +5254,24 @@ body.zakat-open {
     gap: 5px;
   }
   .nav-donate,
-  .nav-sponsor {
-    flex: 0 0 auto;
-    /* min-width: 28vw; */
-    min-height: 38px;
-    padding: 6px 8px;
-    gap: 0px;
-    font-size: 12px;
-  }
+  .nav-sponsor,
   .zakat-fab {
     left: 5px;
     flex: 0 0 auto;
-    min-height: 38px;
-    padding: 6px 8px;
+    min-width: 26vw;
+    min-height: 30px;
+    padding: 0px 6px;
     gap: 0px;
-    font-size: 12px;
+    font-size: 10px;
   }
 }
 
 @media (min-width: 481px) and (max-width: 767px) {
   .loader-wrapper {
-    width: 95%;
+    width: 100%;
   }
   .loader-loading {
-    width: 75%;
+    width: 60%;
   }
   .loader-bar {
     height: 6px;
@@ -5403,12 +5279,6 @@ body.zakat-open {
   .loader-info {
     font-size: 10px;
     letter-spacing: 1.5px;
-  }
-  .text {
-    width: 150px;
-  }
-  .typing-heading {
-    font-size: 1rem;
   }
   .projects-dropdown:hover .projects-menu {
     opacity: 1;
@@ -5697,20 +5567,22 @@ body.zakat-open {
     z-index: auto !important;
   }
   .typing-content {
-    height: 55px;
+    /* height: 50px; */
     padding: 0 10px;
     position: relative;
     min-height: 45px;
-    padding-left: 10px;
+    padding-left: 25px;
     padding-right: 40px;
     align-items: center;
+    border-bottom: 1px solid #ffd700;
+    border-top: 1px solid #ffd700;
     font-size: 0.75rem;
     justify-content: flex-start;
   }
   .typing-content .menu-toggle {
     position: absolute !important;
     top: 50% !important;
-    right: 8px !important;
+    right: 12px !important;
     left: auto !important;
     transform: translateY(-50%) !important;
     width: 44px !important;
@@ -5724,7 +5596,7 @@ body.zakat-open {
     border-radius: 8px !important;
     background: transparent !important;
     box-shadow: none !important;
-    color: #ffffff !important;
+    color: #ffd700 !important;
     font-size: 26px !important;
     line-height: 1 !important;
     cursor: pointer;
@@ -5768,61 +5640,29 @@ body.zakat-open {
     flex-direction: column;
     align-items: center;
     gap: 12px;
-    padding: 9px 14px;
+    padding: 12px;
   }
   .welfareLogo {
     width: auto;
     justify-content: center;
   }
   .foundationLogo {
-    width: 70vw;
+    width: 65vw;
   }
   .contact-info {
-    gap: 12px;
-    font-size: 12px;
-    width: 100%;
-    justify-content: center;
-    flex-wrap: wrap;
     margin-bottom: 0;
-    gap: 10px;
-    font-size: 11px;
-    width: 100%;
-    justify-content: center;
-    flex-wrap: wrap;
-    margin-bottom: 0;
-    gap: 10px;
-    font-size: 11px;
-    gap: 8px;
     font-size: 12px;
-    width: 100%;
-    gap: 8px;
-    justify-content: center;
-    gap: 8px;
     width: 100%;
     justify-content: center;
     flex-wrap: nowrap;
-    gap: 7px;
+    gap: 10px;
   }
   .nav-donate,
   .nav-sponsor {
-    font-size: 15px;
-    padding: 7px 12px;
-    font-size: 14px;
-    padding: 7px 12px;
-    font-size: 14px;
-    padding: 7px 12px;
-    min-height: 38px;
-    padding: 7px 11px;
-    font-size: 13px;
-    flex: 1 1 0;
-    min-width: 0;
-    font-size: 14px;
-    padding: 7px 10px;
-    gap: 6px;
+    min-height: 46px;
     flex: 0 1 auto;
-    min-width: 0;
+    min-width: 126px;
     padding: 7px 10px;
-    gap: 5px;
     font-size: 13px;
   }
   .zakat-fab {
@@ -6286,7 +6126,7 @@ body.zakat-open {
   /* HERO */
   .section-container {
     min-height: auto;
-    padding: 30px 16px;
+    padding: 34px 16px;
     background-position: center;
   }
 
@@ -6309,25 +6149,27 @@ body.zakat-open {
     right: auto;
     width: 90%;
     height: auto;
+    margin: 0 auto;
     transform: none;
   }
 
   .hero-image-card {
     width: 100%;
     height: auto;
+    margin-top: 18px;
     aspect-ratio: 4 / 3;
   }
 
   .hero-badge {
-    margin-bottom: 18px;
-    padding: 8px 13px;
-    font-size: 9px;
-    letter-spacing: 1px;
+    margin-bottom: 16px;
+    padding: 7px 10px;
+    font-size: 7px;
+    letter-spacing: 0.9px;
   }
 
   .hero-heading {
-    font-size: 2.25rem;
-    line-height: 1.15;
+    font-size: 1.9rem;
+    line-height: 1.2;
   }
 
   .hero-heading span {
@@ -6337,47 +6179,46 @@ body.zakat-open {
   .hero-description {
     max-width: 100%;
     margin: 0 auto 22px;
-    font-size: 12.5px;
-    line-height: 1.65;
+    font-size: 11px;
+    line-height: 1.6;
   }
 
   .hero-cta {
     width: 100%;
     align-items: stretch;
+    justify-content: center;
     gap: 10px;
     flex-wrap: nowrap;
+    margin-bottom: 12px;
   }
 
   .hero-cta a {
     justify-content: center;
-    width: 100%;
   }
 
   .head-fivefive,
   .head-sixsix {
-    min-height: 45px;
+    min-height: 38px;
     padding: 0 12px;
     font-size: 10px;
   }
 
-  .hero-trust {
-    display: none;
-  }
-
   .hero-neki {
-    font-size: 30px;
+    font-size: 1.45rem;
     justify-content: right;
     margin-left: 0;
-    margin-right: 32px;
+    margin-right: 20px;
+    font-weight: normal;
   }
 
   .hero-trust {
-    font-size: 9px;
+    font-size: 6px;
+    justify-content: center;
   }
 
   /* IMPACT SECTION */
   .impact-section {
-    padding: 50px 14px 55px;
+    padding: 34px 16px;
   }
 
   .impact-header {
@@ -6385,17 +6226,21 @@ body.zakat-open {
   }
 
   .impact-header h2 {
-    font-size: 30px;
+    font-size: 28px;
   }
 
   .impact-header p {
-    font-size: 13px;
+    font-size: 11px;
     line-height: 1.6;
   }
 
   .impact-label {
-    font-size: 11px;
+    font-size: 10px;
     letter-spacing: 1.5px;
+  }
+
+  .impact-label i {
+    font-size: 12px;
   }
 
   .stats-container {
@@ -6409,21 +6254,31 @@ body.zakat-open {
     min-height: 210px;
   }
 
+  .heading-1 {
+    font-size: 15px;
+  }
+
   .number {
-    font-size: 32px;
+    font-size: 30px;
   }
 
   .label {
-    font-size: 10px;
+    font-size: 9px;
   }
 
   /* UPCOMING PROJECTS */
   .upcoming-section {
-    padding: 55px 0 60px;
+    padding: 34px 16px;
   }
 
   .upcoming-container {
-    width: 92%;
+    width: 100%;
+    margin: 0;
+  }
+
+  .upcoming-tag {
+    font-size: 10px;
+    letter-spacing: 1.5px;
   }
 
   .upcoming-heading {
@@ -6431,12 +6286,12 @@ body.zakat-open {
   }
 
   .upcoming-heading h2 {
-    font-size: 40px;
+    font-size: 34px;
   }
 
   .upcoming-heading p {
-    font-size: 13px;
-    line-height: 1.65;
+    font-size: 11px;
+    line-height: 1.6;
   }
 
   .upcoming-card,
@@ -6446,10 +6301,6 @@ body.zakat-open {
     grid-template-columns: minmax(0, 1fr);
     margin-bottom: 20px;
     border-radius: 16px;
-  }
-
-  .upcoming-card.reverse {
-    direction: ltr;
   }
 
   .upcoming-card.reverse .upcoming-image,
@@ -6482,13 +6333,15 @@ body.zakat-open {
   }
 
   .upcoming-content p {
-    font-size: 12.5px;
+    font-size: 10.5px;
     line-height: 1.7;
     text-align: justify;
   }
 
   .project-number {
     font-size: 40px;
+    top: 20px;
+    right: 16px;
   }
 
   .project-status {
@@ -6502,10 +6355,18 @@ body.zakat-open {
     margin-top: 0;
   }
 
+  .project-note {
+    font-size: 10px;
+  }
+
+  .coming-label {
+    font-size: 10px;
+  }
+
   .image-badge {
     top: 12px;
     left: 12px;
-    font-size: 9px;
+    font-size: 8px;
   }
 
   .mystery-icon {
@@ -6515,7 +6376,11 @@ body.zakat-open {
   }
 
   .mystery-visual h3 {
-    font-size: 32px;
+    font-size: 34px;
+  }
+
+  .mystery-content-visual {
+    padding: 26px;
   }
 
   .ring-one {
@@ -6659,10 +6524,10 @@ body.zakat-open {
 
   /* BACK TO TOP */
   .back-to-top {
-    right: 20px;
-    bottom: 90px;
-    width: 40px;
-    height: 40px;
+    right: 15px;
+    bottom: 75px;
+    width: 32px;
+    height: 32px;
   }
 }
 
@@ -6696,11 +6561,9 @@ body.zakat-open {
   }
 
   .hero-visual {
-    display: none;
     position: relative;
     inset: auto;
     right: auto;
-    width: min(100%, 420px);
     height: auto;
     margin: 0 auto;
     transform: none;
@@ -6726,10 +6589,10 @@ body.zakat-open {
   }
 
   .hero-heading {
-    font-size: clamp(2.05rem, 6vw, 3rem);
+    font-size: clamp(2.7rem, 6vw, 3rem);
     line-height: 1.08;
     letter-spacing: -1px;
-    margin-bottom: 18px;
+    margin-bottom: 0px;
   }
 
   .hero-description {
@@ -6741,7 +6604,7 @@ body.zakat-open {
 
   .hero-cta {
     width: 100%;
-    flex-direction: column;
+    /* flex-direction: column; */
     align-items: stretch;
     justify-content: center;
     gap: 10px;
@@ -6763,7 +6626,7 @@ body.zakat-open {
   }
 
   .hero-trust {
-    display: none;
+    justify-content: center;
   }
 
   /* IMPACT SECTION */
@@ -7366,9 +7229,8 @@ body.zakat-open {
     font-size: 11px;
   }
   .footer-container {
-    width: 90%;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 28px;
+    grid-template-columns: repeat(1, minmax(0, 1fr));
+    gap: 25px;
   }
 }
 
@@ -7419,9 +7281,6 @@ body.zakat-open {
     width: 230px;
   }
   .footerLogo {
-    justify-content: center;
-  }
-  .social-links {
     justify-content: center;
   }
   .footer {
@@ -7486,11 +7345,11 @@ body.zakat-open {
     flex: 1;
   }
   .whatsapp-float {
-    width: 50px;
-    height: 50px;
+    width: 42px;
+    height: 42px;
     right: 15px;
-    bottom: 80px;
-    font-size: 27px;
+    bottom: 15px;
+    font-size: 28px;
   }
   .donation-top h2 {
     font-size: 33px;
