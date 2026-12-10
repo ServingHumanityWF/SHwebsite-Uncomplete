@@ -11,10 +11,19 @@
   --navy-700: #06477f;
   --teal-700: #075b78;
   --blue-500: #0a7bdd;
-  --green: #00a86b;
   --mint: #72edc0;
   --ink: #003c69;
-
+  --gold: #c9a227;
+  --red: #a52a2a;
+  --orange: #e0702a;
+  --green: #7ab648;
+  --yellow: #e8a82e;
+  --blue: #4a7fc1;
+  --purple: #7a2a7a;
+  --bg: #ffffff;
+  --size-s: clamp(110px, 34vw, 190px);
+  --size-m: clamp(140px, 34vw, 190px);
+  --size: clamp(160px, 34vw, 190px);
   --section-pad-y: clamp(56px, 7vw, 92px);
   --content-max: 1300px;
 
@@ -120,7 +129,197 @@ html::-webkit-scrollbar-thumb:hover {
    LOADER
 ========================================================= */
 
-#page-loader {
+#sh-loader {
+  position: fixed;
+  inset: 0;
+  z-index: 999999;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 28px;
+  overflow: hidden;
+  background: #062f42;
+  transition:
+    opacity 0.6s ease,
+    visibility 0.6s ease;
+}
+
+/* Full-screen loader background image */
+.sh-loader-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  object-position: center 12%;
+}
+
+#sh-loader::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(rgb(41 10 231 / 30%), rgb(255 255 255 / 70%));
+  pointer-events: none;
+}
+
+.sh-stage,
+.sh-progress {
+  position: relative;
+  z-index: 2;
+}
+#sh-loader.hide {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.sh-stage {
+  position: relative;
+  width: calc(var(--size) * 1.5);
+  height: calc(var(--size) * 1.5);
+  display: grid;
+  place-items: center;
+}
+
+.sh-logo {
+  width: var(--size);
+  height: var(--size);
+  object-fit: contain;
+  animation: heartbeat 1.8s ease-in-out infinite;
+}
+@keyframes heartbeat {
+  0%,
+  60%,
+  100% {
+    transform: scale(1);
+  }
+  12% {
+    transform: scale(1.06);
+  }
+  24% {
+    transform: scale(1);
+  }
+  36% {
+    transform: scale(1.06);
+  }
+}
+
+.sh-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: conic-gradient(
+    from 0deg,
+    rgba(201, 162, 39, 0) 0%,
+    var(--gold) 100%
+  );
+  -webkit-mask: radial-gradient(
+    farthest-side,
+    transparent calc(100% - 5px),
+    #000 calc(100% - 3px)
+  );
+  mask: radial-gradient(
+    farthest-side,
+    transparent calc(100% - 4px),
+    #000 calc(100% - 3px)
+  );
+  animation: spin 2.4s linear infinite;
+}
+
+.sh-orbit {
+  position: absolute;
+  inset: 0;
+  animation: spin 5s linear infinite reverse;
+}
+.sh-dot {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 14px;
+  height: 14px;
+  margin: -7px 0 0 -7px;
+  border-radius: 50%;
+  background: var(--c);
+  transform: rotate(calc(var(--i) * 60deg)) translateX(calc(var(--size) * 0.8));
+  animation: dotpulse 1.6s ease-in-out infinite;
+  animation-delay: calc(var(--i) * -0.27s);
+}
+@keyframes dotpulse {
+  0%,
+  100% {
+    opacity: 0.55;
+    scale: 0.8;
+  }
+  50% {
+    opacity: 1;
+    scale: 1.2;
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ---------- PROGRESS LINE ---------- */
+.sh-progress {
+  width: min(260px, 70vw);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  margin-top: 26px;
+}
+.sh-track {
+  width: 100%;
+  height: 5px;
+  border-radius: 99px;
+  background: #cfcdcd;
+  overflow: hidden;
+}
+.sh-fill {
+  width: 100%;
+  height: 100%;
+  border-radius: 99px;
+  background: linear-gradient(
+    90deg,
+    var(--red),
+    var(--orange),
+    var(--yellow),
+    var(--green),
+    var(--blue),
+    var(--purple)
+  );
+  transform: scaleX(0);
+  transform-origin: left center;
+}
+.sh-percent {
+  font:
+    600 15px/1 system-ui,
+    sans-serif;
+  color: var(--navy-700);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.04em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sh-ring,
+  .sh-orbit,
+  .sh-dot,
+  .sh-logo {
+    animation: none;
+  }
+}
+
+.sh-loading {
+  overflow: hidden;
+}
+
+/* #page-loader {
   position: fixed !important;
   top: 0 !important;
   left: 0 !important;
@@ -225,7 +424,7 @@ html::-webkit-scrollbar-thumb:hover {
 
 #loader-percent {
   color: #00a86b;
-}
+} */
 
 /* =========================================================
    HEADER  -  TOP BAR (logo, Donate Now, Be a Sponsor, typing line and Navbar)
@@ -4753,11 +4952,31 @@ body.zakat-open {
 ============================================================ */
 
 @media (min-width: 320px) and (max-width: 480px) {
-  .loader-anniversary {
+  /* .loader-anniversary {
     object-fit: none;
   }
   .loader-loading {
     bottom: 20%;
+  } */
+  .sh-logo {
+    width: var(--size-s);
+    height: var(--size-s);
+  }
+  .sh-stage {
+    width: calc(var(--size-s) * 1.5);
+    height: calc(var(--size-s) * 1.5);
+  }
+  .sh-dot {
+    transform: rotate(calc(var(--i) * 60deg))
+      translateX(calc(var(--size-s) * 0.8));
+  }
+  .sh-track {
+    width: 80%;
+    height: 4px;
+    background: #cfcdcd;
+  }
+  .sh-percent {
+    font-size: 12px;
   }
   .foundationLogo {
     width: 60vw;

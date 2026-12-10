@@ -25,51 +25,157 @@
    0. PAGE LOADER
 ========================================================= */
 
-document.addEventListener("DOMContentLoaded", function () {
-  const loader = document.getElementById("page-loader");
-  const fill = document.querySelector(".loader-bar-fill");
-  const percent = document.getElementById("loader-percent");
+(() => {
+  const loader = document.getElementById("sh-loader");
+  const fill = document.getElementById("sh-fill");
+  const percent = document.getElementById("sh-percent");
+  const bar = document.getElementById("sh-bar");
 
-  if (!loader || !fill || !percent) {
-    console.log("Loader elements not found!");
-    return;
-  }
+  if (!loader || !fill || !percent || !bar) return;
+
+  const MIN_TIME = 2000;
+  const startTime = performance.now();
 
   let progress = 0;
+  let readyToFinish = false;
+  let finished = false;
 
-  fill.style.width = "0%";
-  percent.textContent = "0%";
+  function render() {
+    const value = Math.floor(progress);
+    fill.style.transform = "scaleX(" + progress / 100 + ")";
+    percent.textContent = value + "%";
+    bar.setAttribute("aria-valuenow", value);
+  }
 
-  const loading = setInterval(function () {
-    if (progress < 90) {
-      progress += Math.floor(Math.random() * 3) + 1;
-
-      if (progress > 90) {
-        progress = 90;
-      }
-
-      fill.style.width = progress + "%";
-      percent.textContent = progress + "%";
-    }
-  }, 80);
-
-  window.addEventListener("load", function () {
-    clearInterval(loading);
-
+  function finish() {
+    if (finished) return;
+    finished = true;
     progress = 100;
+    render();
 
-    fill.style.width = "100%";
-    percent.textContent = "100%";
+    loader.classList.add("hide");
+    document.body.classList.remove("sh-loading");
+    setTimeout(() => loader.remove(), 700);
+  }
 
-    setTimeout(function () {
-      loader.classList.add("loader-hidden");
+  function waitForImage(img) {
+    if (!img) return Promise.resolve();
 
-      setTimeout(function () {
-        loader.style.display = "none";
-      }, 900);
-    }, 700);
+    if (img.complete) {
+      return img.decode ? img.decode().catch(() => {}) : Promise.resolve();
+    }
+
+    return new Promise((resolve) => {
+      img.addEventListener(
+        "load",
+        () => {
+          if (img.decode) {
+            img
+              .decode()
+              .catch(() => {})
+              .finally(resolve);
+          } else {
+            resolve();
+          }
+        },
+        { once: true },
+      );
+
+      img.addEventListener("error", resolve, { once: true });
+    });
+  }
+
+  const imagesReady = Promise.all([
+    waitForImage(loader.querySelector(".sh-loader-bg")),
+    waitForImage(loader.querySelector(".sh-logo")),
+  ]);
+
+  const pageReady = new Promise((resolve) => {
+    if (document.readyState === "complete") {
+      resolve();
+    } else {
+      window.addEventListener("load", resolve, { once: true });
+    }
   });
-});
+
+  const minimumTime = new Promise((resolve) => {
+    const remaining = Math.max(0, MIN_TIME - (performance.now() - startTime));
+    setTimeout(resolve, remaining);
+  });
+
+  Promise.all([imagesReady, pageReady, minimumTime]).then(() => {
+    readyToFinish = true;
+  });
+
+  function tick() {
+    if (finished) return;
+
+    if (readyToFinish) {
+      progress += (100 - progress) * 0.08;
+
+      if (progress >= 99.5) {
+        finish();
+        return;
+      }
+    } else {
+      progress += (90 - progress) * 0.0025;
+      progress = Math.min(progress, 90);
+    }
+
+    render();
+    requestAnimationFrame(tick);
+  }
+
+  render();
+  requestAnimationFrame(tick);
+})();
+
+
+// document.addEventListener("DOMContentLoaded", function () {
+//   const loader = document.getElementById("page-loader");
+//   const fill = document.querySelector(".loader-bar-fill");
+//   const percent = document.getElementById("loader-percent");
+
+//   if (!loader || !fill || !percent) {
+//     console.log("Loader elements not found!");
+//     return;
+//   }
+
+//   let progress = 0;
+
+//   fill.style.width = "0%";
+//   percent.textContent = "0%";
+
+//   const loading = setInterval(function () {
+//     if (progress < 90) {
+//       progress += Math.floor(Math.random() * 3) + 1;
+
+//       if (progress > 90) {
+//         progress = 90;
+//       }
+
+//       fill.style.width = progress + "%";
+//       percent.textContent = progress + "%";
+//     }
+//   }, 80);
+
+//   window.addEventListener("load", function () {
+//     clearInterval(loading);
+
+//     progress = 100;
+
+//     fill.style.width = "100%";
+//     percent.textContent = "100%";
+
+//     setTimeout(function () {
+//       loader.classList.add("loader-hidden");
+
+//       setTimeout(function () {
+//         loader.style.display = "none";
+//       }, 900);
+//     }, 700);
+//   });
+// });
 
 /* =========================================================
    1. DONATE POPUP + COPY BUTTONS
